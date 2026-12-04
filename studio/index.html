@@ -527,7 +527,7 @@ function billScreen(){
         <div style="display:flex;gap:8px;margin-top:16px">${T.split ? `<button class="ob ${full?'':'on'}" data-a="split">${full?'Split bill':'Edit split'}</button>` : ''}<button class="ob ${full?'on':''}" data-a="payFully">Pay fully</button></div>
       </div>
       ${tipsOn ? `<div class="lgsep" style="padding:20px 20px 18px">
-        <div style="font-size:16px;font-weight:600">Your tip matters!</div>
+        <div id="tipSec" style="font-size:16px;font-weight:600">Your tip matters!</div>
         <div style="font-size:12px;color:#6a6774;margin-top:4px">${T.tipDefault>=0?'Default tip selected. Tap to change or remove.':'Select a tip for the team.'}</div>
         <div style="font-size:14px;margin-top:14px">Tip amount: <span class="num">${money(tip())}</span></div>
         <div style="display:flex;gap:8px;margin-top:16px">${opts.map((p,i) => `<button class="tipb ${curPct===p?'on':''}" data-a="tip" data-v="${p}">${T.popular===i?'<span class="pop">Most Popular</span>':''}<b>${p}%</b><small class="num">${money(share()*p/100)}</small>${curPct===p?`<span data-a="tipClear" aria-label="Remove tip" style="position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:#18161D;color:#fff;display:flex;align-items:center;justify-content:center">${ico.x.replace(/14/g,'10')}</span>`:''}</button>`).join('')}</div>
@@ -550,7 +550,7 @@ function billScreen(){
         ${disc() > 0.01 ? `<div class="lgrow" style="margin-top:6px;color:#0B8F4D"><span>Discounts</span><span class="num">−${money(disc())}</span></div>` : ''}
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:18px;font-weight:600"><span>You pay</span><span class="num">${money(youPay())}</span></div>
         <div style="font-size:12px;color:#6a6774;margin-top:4px">${tip()>0?'Includes tip, taxes and charges':'Includes taxes and charges'}</div>
-        <div style="font-size:17px;font-weight:600;margin-top:26px">Payment method</div>
+        <div id="pmSec" style="font-size:17px;font-weight:600;margin-top:26px">Payment method</div>
         <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">${methods.map(([k,l]) => `<button class="pm ${S.pm===k?'on':''}" data-a="pm" data-v="${k}"><span class="dot"></span><span style="flex:1">${l}</span>${k==='card'?ico.card:k==='apple'?`<span style="display:flex;align-items:center;gap:1px;height:24px;padding:0 7px;border-radius:5px;background:#000;color:#fff;font-size:12px;font-weight:600">${ico.apple.replace(/15/,'11').replace(/17/,'13')}Pay</span>`:k==='gpay'?'<span style="height:24px;padding:0 7px;border-radius:5px;border:1px solid #DADCE0;font-size:12px;font-weight:600;display:flex;align-items:center;gap:2px"><b style="color:#4285F4">G</b>Pay</span>':ico.gift}</button>`).join('')}</div>
         ${T.consent ? `<div data-a="consent" style="cursor:pointer;display:flex;align-items:center;gap:10px;margin-top:22px"><span class="chk ${S.consentOn?'on':''}">${S.consentOn?ico.check:''}</span><span style="font-size:13px;color:#4A4857">I consent to marketing communications</span></div>` : ''}
         <div style="font-size:12px;color:#9A98A6;margin-top:12px">By clicking on pay you agree with qlub’s <span style="color:#18161D">terms of use</span>.</div>
@@ -709,7 +709,7 @@ const A = {
   selU:v => { S.selU[v]=!S.selU[v]; render(); }, stp:v => { const [k,d]=v.split(':'); S[k]=Math.max(1,Math.min(k==='people'?20:S.people,S[k]+(+d))); if (S.paying>S.people) S.paying=S.people; render(); },
   splitConfirm:() => { S.split=S.sub; S.sheet=null; S.sub=null; S.promoOk=false; render(); },
   customConfirm:() => { const v=parseFloat(($('#customIn')||{}).value); if (isNaN(v)||v<=0) return toast('Enter an amount'); S.custom=String(Math.min(v,due())); S.split='custom'; S.sheet=null; S.sub=null; S.promoOk=false; render(); },
-  removeSplit:() => { S.split='full'; S.selU={}; S.sheet=null; render(); }, payFully:() => { S.split='full'; S.selU={}; render(); },
+  removeSplit:() => { S.split='full'; S.selU={}; S.sheet=null; render(); }, payFully:() => { S.split='full'; S.selU={}; render(); requestAnimationFrame(() => { const sc=document.querySelector('#app .scr'), t=document.getElementById('tipSec')||document.getElementById('pmSec'); if (sc && t){ const r=sc.getBoundingClientRect(), k=(r.height/sc.offsetHeight)||1; sc.scrollTo({ top: sc.scrollTop + (t.getBoundingClientRect().top - r.top)/k - 84, behavior:'smooth' }); } }); },
   tip:v => { S.tipMode='pct'; S.tipPct=+v; S.tipOpen=false; render(); }, tipClear:() => { S.tipMode='pct'; S.tipPct=0; render(); },
   tipOpen:() => { S.tipOpen=true; render(); const i=$('#tipIn'); if (i) i.focus(); }, tipDone:() => { const v=($('#tipIn')||{}).value||''; S.tipCustom=v; S.tipMode=parseFloat(v)>0?'custom':'pct'; if (S.tipMode==='pct') S.tipPct=0; S.tipOpen=false; render(); },
   promoToggle:() => { S.promoOpen=!S.promoOpen; render(); },
