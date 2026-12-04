@@ -296,7 +296,7 @@ const BRANDS = {
 };
 const DEF = {
   preset:'lpm', ...BRANDS.lpm, logo:'', heroImg:'', table:'12', currency:'AED',
-  payAt:true, menu:true, orderPay:true, btnOrder:'menu', cRoll:true, cCash:true, cBogo:true, cClub:false,
+  payAt:true, menu:true, orderPay:true, btnOrder:'pay', cRoll:true, cCash:true, cBogo:true, cClub:false,
   billStyle:'qlub', split:true, splitModes:'all', service:true, tableState:'fresh',
   tips:true, tipSet:'10-12.5-15', tipDefault:1, popular:1, customTip:true, tipShare:false,
   odf:'off', promo:true, vouchers:true, plus:true, wallets:true, gift:false, consent:true,
@@ -709,7 +709,7 @@ const A = {
   selU:v => { S.selU[v]=!S.selU[v]; render(); }, stp:v => { const [k,d]=v.split(':'); S[k]=Math.max(1,Math.min(k==='people'?20:S.people,S[k]+(+d))); if (S.paying>S.people) S.paying=S.people; render(); },
   splitConfirm:() => { S.split=S.sub; S.sheet=null; S.sub=null; S.promoOk=false; render(); },
   customConfirm:() => { const v=parseFloat(($('#customIn')||{}).value); if (isNaN(v)||v<=0) return toast('Enter an amount'); S.custom=String(Math.min(v,due())); S.split='custom'; S.sheet=null; S.sub=null; S.promoOk=false; render(); },
-  removeSplit:() => { S.split='full'; S.selU={}; S.sheet=null; render(); }, payFully:() => { S.split='full'; S.selU={}; render(); requestAnimationFrame(() => { const sc=document.querySelector('#app .scr'), t=document.getElementById('tipSec')||document.getElementById('pmSec'); if (sc && t){ const r=sc.getBoundingClientRect(), k=(r.height/sc.offsetHeight)||1; sc.scrollTo({ top: sc.scrollTop + (t.getBoundingClientRect().top - r.top)/k - 84, behavior:'smooth' }); } }); },
+  removeSplit:() => { S.split='full'; S.selU={}; S.sheet=null; render(); }, payFully:() => { S.split='full'; S.selU={}; render(); requestAnimationFrame(() => { const sc=document.querySelector('#app .scr'), t=document.getElementById('pmSec')||document.getElementById('tipSec'); if (sc && t){ const r=sc.getBoundingClientRect(), k=(r.height/sc.offsetHeight)||1; sc.scrollTo({ top: sc.scrollTop + (t.getBoundingClientRect().top - r.top)/k - 150, behavior:'smooth' }); } }); },
   tip:v => { S.tipMode='pct'; S.tipPct=+v; S.tipOpen=false; render(); }, tipClear:() => { S.tipMode='pct'; S.tipPct=0; render(); },
   tipOpen:() => { S.tipOpen=true; render(); const i=$('#tipIn'); if (i) i.focus(); }, tipDone:() => { const v=($('#tipIn')||{}).value||''; S.tipCustom=v; S.tipMode=parseFloat(v)>0?'custom':'pct'; if (S.tipMode==='pct') S.tipPct=0; S.tipOpen=false; render(); },
   promoToggle:() => { S.promoOpen=!S.promoOpen; render(); },
