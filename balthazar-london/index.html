@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<meta name="robots" content="noindex,nofollow">
+<script>window.QLUB_DEMO={lead:"balthazar-london"};</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balthazar · qlub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the live qlub legacy pay-at-table flow, shown as a working phone prototype
+   IDEA: a real restaurant's table QR page: landing, menu, one-page bill, payment, receipt
+   PICTURE: the phone itself, full height, with a tweaks panel beside it
+   COLOUR and TYPE: everything restaurant-facing comes from brand tokens (--brand, --bg, --ink, --font)
+   LAYOUT: phone centred, panel at right; on a phone the prototype fills the screen and tweaks open as a sheet */
+:root{color-scheme:light;--brand:#0A7B4F;--on-brand:#fff;--bg:#FEF6DC;--ink:#4B2A1F;--card:#fff;--band:#5A2E1C;--font:'Montserrat';--logo-font:'Cormorant Garamond';--soft:color-mix(in srgb,var(--brand) 10%,var(--bg));--chip:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#2b2a30;font:14px/1.45 'Inter Tight',system-ui,sans-serif;color:#18161D;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #7A00D4;outline-offset:2px}
+.ns{scrollbar-width:none}.ns::-webkit-scrollbar{display:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes qtip{0%{opacity:0;transform:translateY(-6px) scale(.96)}8%{opacity:1;transform:translateY(0) scale(1)}42%{opacity:1;transform:translateY(0) scale(1)}52%{opacity:0;transform:translateY(-5px) scale(.97)}100%{opacity:0;transform:translateY(-6px) scale(.96)}}
+@keyframes qtumbleA{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(160deg) translateY(-26px)}50%{transform:rotate(320deg) translateY(4px)}75%{transform:rotate(520deg) translateY(-14px)}100%{transform:rotate(720deg) translateY(0)}}
+@keyframes qtumbleB{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(-190deg) translateY(-16px)}50%{transform:rotate(-330deg) translateY(6px)}75%{transform:rotate(-560deg) translateY(-22px)}100%{transform:rotate(-720deg) translateY(0)}}
+@keyframes qtapring{0%{transform:scale(.62);opacity:.5}62%{opacity:.12}100%{transform:scale(1.4);opacity:0}}
+@keyframes qbeam{0%,100%{transform:translate3d(-2.5%,0,0)}50%{transform:translate3d(2.5%,0,0)}}
+@keyframes qstreak{0%{transform:translate3d(-5%,0,0);opacity:.45}50%{opacity:.85}100%{transform:translate3d(5%,0,0);opacity:.45}}
+@keyframes qgrain{0%,100%{transform:translate(0,0)}33%{transform:translate(-2%,1%)}66%{transform:translate(1%,-2%)}}
+@keyframes qbloom{0%,100%{opacity:.55;transform:scale(.98)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes qfloatA{0%,100%{transform:rotate(-11deg) translateY(2px)}30%{transform:rotate(-16deg) translateY(-10px)}62%{transform:rotate(-8deg) translateY(-3px)}}
+@keyframes qthrowA{0%,58%{transform:translateY(0) rotate(-11deg)}67%{transform:translateY(-20px) rotate(150deg)}75%{transform:translateY(-2px) rotate(300deg)}83%{transform:translateY(-11px) rotate(438deg)}92%{transform:translateY(0) rotate(628deg)}100%{transform:translateY(0) rotate(709deg)}}
+@keyframes qthrowB{0%,58%{transform:translateY(0) rotate(9deg)}64%{transform:translateY(-16px) rotate(-130deg)}73%{transform:translateY(-1px) rotate(-288deg)}82%{transform:translateY(-13px) rotate(-410deg)}91%{transform:translateY(0) rotate(-600deg)}100%{transform:translateY(0) rotate(-711deg)}}
+@keyframes qshadethrow{0%,58%{opacity:.5;transform:scaleX(1)}68%{opacity:.2;transform:scaleX(.68)}82%{opacity:.3;transform:scaleX(.84)}100%{opacity:.5;transform:scaleX(1)}}
+@keyframes qherotumble{0%{transform:rotateX(-16deg) rotateY(24deg)}25%{transform:rotateX(-34deg) rotateY(116deg)}50%{transform:rotateX(-12deg) rotateY(210deg)}75%{transform:rotateX(-38deg) rotateY(302deg)}100%{transform:rotateX(-16deg) rotateY(384deg)}}
+@keyframes qherotumble2{0%{transform:rotateX(-28deg) rotateY(-18deg)}25%{transform:rotateX(-8deg) rotateY(-108deg)}50%{transform:rotateX(-34deg) rotateY(-198deg)}75%{transform:rotateX(-14deg) rotateY(-292deg)}100%{transform:rotateX(-28deg) rotateY(-378deg)}}
+@keyframes qherofloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes qheroshade{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:.32;transform:translateX(-50%) scale(.82)}}
+@keyframes qfloatB{0%,100%{transform:rotate(9deg) translateY(-6px)}34%{transform:rotate(14deg) translateY(4px)}68%{transform:rotate(7deg) translateY(-2px)}}
+@keyframes qshadebreathe{0%,100%{opacity:.5;transform:scaleX(1)}34%{opacity:.28;transform:scaleX(.84)}}
+@keyframes qcubeA{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(720deg) rotateY(1080deg)}}
+@keyframes qcubeB{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(-900deg) rotateY(-720deg)}}
+@keyframes qcubearcA{0%{transform:translateY(0)}28%{transform:translateY(-30px)}56%{transform:translateY(2px)}78%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+@keyframes qcubearcB{0%{transform:translateY(0)}30%{transform:translateY(-22px)}58%{transform:translateY(4px)}80%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+@keyframes qcubebob{0%,58%{transform:translateY(0)}70%{transform:translateY(-7px)}82%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@keyframes qcoin{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes qflyA{0%{transform:translateY(1px) rotate(0)}30%{transform:translateY(-8px) rotate(150deg)}62%{transform:translateY(2px) rotate(248deg)}100%{transform:translateY(1px) rotate(360deg)}}
+@keyframes qflyB{0%{transform:translateY(-1px) rotate(0)}26%{transform:translateY(-6px) rotate(-130deg)}58%{transform:translateY(3px) rotate(-244deg)}100%{transform:translateY(-1px) rotate(-360deg)}}
+@keyframes qflyshade{0%,100%{opacity:.3;transform:scaleX(1)}30%{opacity:.1;transform:scaleX(.66)}}
+@keyframes qtumble{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(170deg) translateY(-28px)}50%{transform:rotate(330deg) translateY(5px)}75%{transform:rotate(530deg) translateY(-16px)}100%{transform:rotate(720deg) translateY(0)}}
+@keyframes qfade{from{opacity:0}to{opacity:1}}
+@keyframes qrise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes qfsIn{from{opacity:0;transform:translateY(26px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes qfsInSoft{from{transform:translateY(26px) scale(.965)}to{transform:translateY(0) scale(1)}}
+@keyframes qnudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes qfsOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-14px) scale(1.015)}}
+@keyframes qload{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes qsheet{from{transform:translateY(101%)}to{transform:translateY(0)}}
+@keyframes qspin{to{transform:rotate(360deg)}}
+@keyframes qbar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes qpanelup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes qstarbeat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.05)}}
+@keyframes qring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes qscrim{from{opacity:0}to{opacity:1}}
+@keyframes qpop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes qbreath{0%,100%{opacity:.65;transform:translate(-50%,-58%) scale(1)}50%{opacity:1;transform:translate(-50%,-58%) scale(1.14)}}
+@keyframes qconf{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(300px) rotate(540deg);opacity:0}}
+@keyframes qshake{0%{transform:translateY(0) rotate(-8deg)}25%{transform:translateY(-8px) rotate(7deg)}50%{transform:translateY(0) rotate(-5deg)}75%{transform:translateY(-6px) rotate(9deg)}100%{transform:translateY(0) rotate(-8deg)}}
+@keyframes qbounceup{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes qlaugh{0%,100%{transform:rotate(0deg) scale(1)}20%{transform:rotate(-8deg) scale(1.06)}40%{transform:rotate(6deg) scale(1.09)}60%{transform:rotate(-5deg) scale(1.05)}80%{transform:rotate(4deg) scale(1.02)}}
+@keyframes qclapbob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(-6deg)}}
+@keyframes qgate{0%{opacity:0;transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes qtoast{0%{opacity:0;transform:translateY(-12px) scale(.96)}12%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px) scale(.98)}}
+@keyframes qhalo{0%,100%{opacity:.3;transform:scale(.86)}50%{opacity:.8;transform:scale(1.16)}}
+@keyframes qringspin{to{transform:rotate(360deg)}}
+@keyframes qshine{0%{transform:translateX(-140%) skewX(-18deg)}42%,100%{transform:translateX(360%) skewX(-18deg)}}
+@keyframes qpillbreath{0%,100%{box-shadow:0 8px 22px rgba(120,84,10,.26),inset 0 0 0 1px rgba(255,236,190,.2)}50%{box-shadow:0 12px 30px rgba(120,84,10,.42),inset 0 0 0 1px rgba(255,236,190,.42)}}
+@keyframes qnudge{0%,72%,100%{transform:translateX(0)}82%{transform:translateX(3px)}90%{transform:translateX(0)}}
+@keyframes qtipout{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-7px) scale(.86)}}
+@keyframes qtipin{0%{opacity:0;transform:translateX(-50%) translateY(-12px) scale(.6)}40%{opacity:1;transform:translateX(-50%) translateY(5px) scale(1.09)}62%{transform:translateX(-50%) translateY(-3px) scale(.97)}80%{transform:translateX(-50%) translateY(1.5px) scale(1.02)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes qglint{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes qstarlift{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}22%{opacity:1}45%{transform:translate(-50%,-50%) scale(1.5);opacity:1}70%{transform:translate(-50%,-50%) scale(1.18);opacity:1}100%{transform:translate(-50%,-50%) scale(.2);opacity:0}}
+@keyframes qburstring{0%{transform:translate(-50%,-50%) scale(.2);opacity:.85}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@keyframes qspark{0%{transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(1);opacity:0}25%{opacity:1}100%{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-120px) scale(.2);opacity:0}}
+@keyframes qwhitewipe{0%{transform:translate(-50%,-50%) scale(0)}100%{transform:translate(-50%,-50%) scale(10)}}
+@keyframes qbgwipe{0%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0)}}
+@keyframes qcardland{0%{opacity:0;transform:scale(.82) translateY(10px)}58%{opacity:1;transform:scale(1.02) translateY(0)}100%{opacity:1;transform:none}}
+@keyframes qcardhalo{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.12)}}
+@keyframes qcardswipe{0%,58%,100%{transform:translateX(0) rotate(0deg)}66%{transform:translateX(-16px) rotate(-.7deg)}74%{transform:translateX(12px) rotate(.5deg)}82%{transform:translateX(-5px) rotate(-.25deg)}}
+@keyframes qglow{0%,100%{opacity:.22;transform:scale(.9)}50%{opacity:.5;transform:scale(1.08)}}
+@keyframes qladder{0%{opacity:0;transform:translateY(12px) scale(.95)}100%{opacity:1;transform:none}}
+@keyframes qring2{0%{transform:translate(-50%,-50%) scale(.34);opacity:.5}70%{opacity:.14}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
+@keyframes qsweep{0%{transform:translateX(-150%) skewX(-16deg)}100%{transform:translateX(280%) skewX(-16deg)}}
+@keyframes qmote{0%{transform:translateY(18px) scale(.5);opacity:0}22%{opacity:1}100%{transform:translateY(-78px) scale(1);opacity:0}}
+@keyframes qhero{0%{transform:rotate(-3deg) scale(1)}100%{transform:rotate(4deg) scale(1.07)}}
+@keyframes qdiceidle{0%,58%{transform:rotate(-7deg) translateY(0)}64%{transform:rotate(10deg) translateY(-5px)}70%{transform:rotate(-9deg) translateY(0)}76%{transform:rotate(7deg) translateY(-3px)}82%{transform:rotate(-5deg) translateY(0)}88%{transform:rotate(3deg) translateY(-1px)}100%{transform:rotate(-7deg) translateY(0)}}
+@keyframes qvib{0%,100%{transform:translate(0,0) rotate(0deg)}20%{transform:translate(-1.2px,.4px) rotate(-1.1deg)}45%{transform:translate(1.3px,-.5px) rotate(1deg)}70%{transform:translate(-.8px,-.7px) rotate(.7deg)}}
+@keyframes qvib2{0%,100%{transform:translate(0,0) rotate(0deg)}18%{transform:translate(-2.4px,.9px) rotate(-2.4deg)}42%{transform:translate(2.6px,-1.1px) rotate(2.2deg)}68%{transform:translate(-1.7px,-1.4px) rotate(1.6deg)}}
+@keyframes qvib3{0%,100%{transform:translate(0,0) rotate(0deg)}16%{transform:translate(-4px,1.6px) rotate(-4deg)}40%{transform:translate(4.2px,-1.8px) rotate(3.6deg)}64%{transform:translate(-2.8px,-2.4px) rotate(2.8deg)}}
+
+/* original PAT V1 motion */
+#app [data-a]{transition:transform .16s}
+#app [data-a]:active{transform:scale(.97)}
+#app .pr92:active{transform:scale(.92)} #app .pr95:active{transform:scale(.95)} #app .pr98:active{transform:scale(.98)}
+.qa-land{animation:qfade .55s ease} .qa-fade{animation:qfade .3s ease}
+.scrim.qa{animation:qscrim .26s ease} .sheet.qa{animation:qsheet .38s cubic-bezier(.16,1,.3,1)}
+.toast{left:0!important;right:0;margin:0 auto;width:fit-content;transform:none!important}
+.toast.qa{animation:qtoast 2.2s ease both}
+.rise{animation:qrise .45s ease both}
+.lgw{position:absolute;left:0;right:0;top:0;height:100%;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.lgw>span{display:inline-flex;align-items:center;flex:none;font-family:'Dirham-Sans','Inter Tight',-apple-system,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:-.012em;line-height:14px;color:#4A0A80;pointer-events:none;opacity:0;transform:translateY(8px);filter:blur(4px);transition:opacity .2s ease-in,transform .28s cubic-bezier(.4,0,.7,.2),filter .2s ease-in}
+.lgw>span.prev{transform:translateY(-8px)}
+.lgw>span.on{opacity:1;transform:translateY(0);filter:blur(0);transition:opacity .32s cubic-bezier(.22,.8,.3,1) .44s,transform .42s cubic-bezier(.22,.8,.3,1) .44s,filter .32s cubic-bezier(.22,.8,.3,1) .44s}
+
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:28px;padding:16px}
+.frame{width:414px;height:868px;flex:none;border-radius:58px;background:linear-gradient(150deg,#1a1a1d,#050506);padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.07);transform-origin:center}
+.phone{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--bg);font-family:var(--font),'Inter Tight',system-ui,sans-serif;color:var(--ink)}
+.phone{--top:58px;--bot:110px}
+.phone.and{--top:104px;--bot:30px}.phone.nobar{--top:58px;--bot:30px}.phone.nosb{--top:16px}.phone.and.nosb{--top:62px}.nosb .and-bar{top:0}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 40px;z-index:89;pointer-events:none;font:600 14px 'Inter Tight',system-ui,sans-serif}
+.sbar.solid{background:rgba(255,255,255,.96);color:#18161D!important;box-shadow:0 1px 0 rgba(20,16,40,.06);transition:background .2s}
+.and .sbar{height:40px;padding:4px 22px 0 26px;background:#F6F5F8;color:#18161D!important;font-size:12.5px}
+.ios-bar{position:absolute;bottom:0;left:0;right:0;z-index:88;padding:8px 16px 26px;background:rgba(246,245,248,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 rgba(20,16,40,.08);display:flex;flex-direction:column;gap:9px;pointer-events:none;font-family:'Inter Tight',system-ui,sans-serif}
+.and-bar{position:absolute;top:40px;left:0;right:0;z-index:88;padding:6px 12px 8px;background:#F6F5F8;backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(20,16,40,.08);display:flex;align-items:center;gap:8px;pointer-events:none;font-family:'Inter Tight',system-ui,sans-serif}
+.url{display:flex;align-items:center;justify-content:center;gap:7px;height:32px;padding:0 14px;border-radius:16px;background:rgba(20,16,40,.06);font-size:12px;color:#4A4855}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:#18161D;z-index:91;pointer-events:none}
+.and .notch{width:12px;height:12px;top:14px;border-radius:50%}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:18px;background:#000;z-index:90;pointer-events:none}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden}
+.panel{width:340px;height:min(868px,calc(100vh - 32px));flex:none;background:#fff;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.panel h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.ph{padding:16px 16px 12px;border-bottom:1px solid #EEEDF1;display:flex;align-items:center;gap:10px}
+.pb{flex:1;overflow-y:auto;padding:4px 16px 20px}
+.grp{border-bottom:1px solid #F0EFF3;padding:12px 0}
+.grp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;color:#6B6A78;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;min-height:28px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:'+';font-size:16px;font-weight:500}
+.grp[open]>summary::after{content:'–'}
+.row{display:flex;align-items:center;gap:10px;min-height:38px;font-size:13.5px;color:#2A2730}
+.row>label,.row>span{flex:1}
+.sw{position:relative;width:36px;height:21px;border-radius:11px;background:#D9D7DF;border:none;padding:0;flex:none;transition:background .15s}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.sw[aria-checked=true]{background:#7A00D4}.sw[aria-checked=true]::after{left:17px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.seg button{border:1px solid #DDDCE3;background:#fff;border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:600;color:#4A4857}
+.seg button[aria-pressed=true]{background:#18161D;border-color:#18161D;color:#fff}
+.fld{display:flex;flex-direction:column;gap:4px;margin:6px 0;font-size:12px;color:#6B6A78}
+.fld input,.fld select{height:38px;border:1px solid #DDDCE3;border-radius:9px;padding:0 10px;font-size:14px;color:#18161D;background:#fff}
+.fld input[type=color]{padding:3px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtn{height:38px;border-radius:10px;border:1px solid #DDDCE3;background:#fff;font-size:13px;font-weight:600;padding:0 12px}
+.pbtn.dark{background:#18161D;border-color:#18161D;color:#fff}
+.note{font-size:11.5px;color:#9A98A6;margin:2px 0 6px;line-height:1.4}
+.nofr .frame{background:none!important;box-shadow:none!important}.nofr .notch{display:none}
+.demo #panel,.demo #fab{display:none!important}
+.fab{display:none;position:fixed;left:12px;bottom:14px;z-index:200;height:42px;padding:0 16px;border:none;border-radius:21px;background:#18161D;color:#fff;font-weight:600;font-size:13px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+@media (max-width:820px){
+  body{background:var(--bg)}
+  .stage{padding:0;display:block}
+  .frame{width:100%;height:100%;border-radius:0;padding:0;background:none;box-shadow:none}
+  body:not(.framed) .frame{transform:none!important}
+  .phone{width:100%;height:100%;border-radius:0}
+  .notch{display:none}
+  .panel{position:fixed;left:0;right:0;bottom:0;width:auto;height:78vh;border-radius:20px 20px 0 0;z-index:300;transform:translateY(105%);transition:transform .28s ease}
+  .panel.open{transform:none}
+  .fab{display:block}
+  body.framed{background:#2b2a30}
+  body.framed .stage{display:flex;padding:0;overflow:hidden}
+  body.framed .frame{width:414px;height:868px;border-radius:58px;padding:12px;background:linear-gradient(150deg,#1a1a1d,#050506);box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07)}
+  body.framed .phone{width:390px;height:844px;border-radius:46px}
+  body.framed .notch{display:block}
+}
+</style>
+<div class="stage">
+  <div class="frame" id="frame"><div class="phone" id="phone"><div class="notch"></div><div id="app"></div><div id="chrome"></div></div></div>
+  <aside class="panel" id="panel" aria-label="Tweaks">
+    <div class="ph"><h2 style="flex:1">Tweaks</h2><button class="pbtn" data-p="close" id="pclose" style="display:none">Done</button></div>
+    <div class="pb" id="pbody"></div>
+  </aside>
+</div>
+<button class="fab" id="fab">Tweaks</button>
+<button id="menuBack" style="display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:250;border:none;height:38px;padding:0 16px 0 12px;border-radius:19px;background:#17161c;color:#fff;font:600 13px 'Inter Tight',sans-serif;align-items:center;gap:7px;box-shadow:0 8px 24px rgba(0,0,0,.28)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>Back to landing</button>
+
+<style>
+/* ---------- phone UI ---------- */
+.btn{border:none;border-radius:999px;height:48px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.b-brand{background:var(--brand);color:var(--on-brand)}
+.circ{width:36px;height:36px;border-radius:50%;border:none;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:center;flex:none}
+.pill{height:36px;padding:0 14px;border:none;border-radius:18px;background:#fff;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#1C1C1C;box-shadow:0 4px 14px rgba(0,0,0,.12);flex:none}
+.sec{display:flex;align-items:center;gap:8px;padding:26px 20px 12px;font-size:17px;font-weight:600}
+.hs{display:flex;gap:10px;overflow-x:auto;padding:0 20px;scroll-snap-type:x mandatory;scroll-padding-inline:20px}
+.hs>*{scroll-snap-align:start}
+.tile{flex:none;width:162px;border:none;padding:0;border-radius:6px;background:var(--card);overflow:hidden;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--ink)}
+.tile .im{height:94px;background:var(--soft) center/cover}
+.tile div.t{height:56px;padding:9px 11px;font-size:14px;font-weight:600;line-height:1.25}
+.box{background:var(--card);padding:18px 16px}
+.inp{width:100%;height:56px;border:none;background:var(--card);padding:0 15px;font-size:15px;color:var(--ink);outline:none;margin-top:12px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:44px 16px 26px;font-size:12px;color:#6a6774}
+/* legacy bill (qlub standard styling) */
+.lg{background:#fff;color:#18161D;font-family:'Inter Tight',system-ui,sans-serif}
+.lg.branded{font-family:var(--font),'Inter Tight',sans-serif;color:var(--ink)}
+.lgsep{border-bottom:6px solid #F4F4F5}
+.lgrow{display:flex;align-items:center;gap:10px;font-size:14px;color:#6a6774}
+.lgrow span:first-child{flex:1}
+.ob{flex:1;height:46px;border-radius:23px;font-size:15px;font-weight:500;border:1px solid #E3E4E6;background:#fff;color:#18161D}
+.ob.on{background:var(--lgbtn);border-color:var(--lgbtn);color:var(--lgbtn-on)}
+.tipb{position:relative;flex:1;height:58px;border-radius:12px;border:1px solid #E3E4E6;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tipb.on{border:2px solid var(--lgbtn);background:#F4F4F5}
+.tipb b{font-size:16px}.tipb small{font-size:11.5px;color:#6a6774}
+.pop{position:absolute;top:-9px;left:50%;transform:translateX(-50%);height:18px;padding:0 7px;border-radius:9px;background:var(--lgbtn);color:var(--lgbtn-on);font-size:10px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.pm{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-radius:14px;border:1px solid #E3E4E6;background:#fff;width:100%;text-align:left;font-size:15px}
+.pm.on{border:1.5px solid var(--lgbtn)}
+.dot{width:20px;height:20px;border-radius:50%;border:1.5px solid #C9C8CF;display:flex;align-items:center;justify-content:center;flex:none}
+.pm.on .dot{border-color:var(--lgbtn)}.pm.on .dot::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--lgbtn)}
+.paybtn{height:54px;border-radius:27px;border:none;width:100%;background:var(--lgbtn);color:var(--lgbtn-on);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+/* sheets */
+.scrim{position:absolute;inset:0;background:rgba(16,12,24,.45);z-index:70}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - var(--top) - 8px);background:#fff;color:#18161D;border-radius:22px 22px 0 0;z-index:71;display:flex;flex-direction:column;font-family:'Inter Tight',system-ui,sans-serif}
+.sheet .hd{display:flex;align-items:center;gap:10px;padding:18px 20px 10px}
+.sheet .hd h3{flex:1;margin:0;font-size:18px;font-weight:600}
+.sheet .bd{overflow-y:auto;padding:4px 20px var(--bot)}
+.x{width:32px;height:32px;border-radius:50%;border:none;background:#F1F1F3;display:flex;align-items:center;justify-content:center}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:12px 14px;border:1px solid #EDEDF0;border-radius:14px;background:#fff;text-align:left;margin-top:10px}
+.opt .ic{width:38px;height:38px;border-radius:11px;background:#F4F4F5;display:flex;align-items:center;justify-content:center;flex:none}
+.stp{display:flex;align-items:center;gap:14px}
+.stp button{width:40px;height:40px;border-radius:50%;border:1px solid #E3E4E6;background:#fff;font-size:20px}
+.field{width:100%;height:50px;border:1px solid #E3E4E6;border-radius:12px;padding:0 14px;font-size:16px;outline:none;background:#fff}
+.chk{width:22px;height:22px;border-radius:6px;border:1.5px solid #C9C8CF;display:flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.chk.on{background:var(--lgbtn);border-color:var(--lgbtn)}
+.toast{position:absolute;left:50%;top:calc(var(--top) + 6px);transform:translateX(-50%);z-index:95;background:#18161D;color:#fff;font-size:13px;padding:10px 14px;border-radius:12px;white-space:nowrap;font-family:'Inter Tight',sans-serif}
+.sample{font-size:10.5px;color:#9A98A6;text-align:center;padding:4px 0}
+</style>
+
+<script>
+{
+/* ================= data ================= */
+const IMG = {
+  hero:'media/hero.avif', interior:'media/interior.jpg', burrata:'media/burrata.avif', crudo:'media/crudo.avif', tagliatelle:'media/tagliatelle.avif',
+  lamb:'media/lamb.avif', pizza:'media/pizza.avif', negroni:'media/negroni.avif', cold:'media/coldbrew.avif', salad:'media/salad.avif',
+  steak:'media/steak.avif', tart:'media/tart.avif', fondant:'media/fondant.avif', desserts:'media/desserts.avif'
+};
+const VIDEO = 'media/hero.mp4';
+const DISHES = [
+  { id:'burrata', cat:'specials', name:'Burnt Honey Burrata', desc:'Murray River curd, charred peach, pickled fennel, crisp focaccia.', price:62, cal:410, tags:['Chef’s special'] },
+  { id:'crudo', cat:'specials', name:'Yellowfin Tuna Crudo', desc:'Yuzu kosho, finger lime, smoked olive oil, taro chip.', price:78, cal:260, tags:['Gluten free'] },
+  { id:'tagliatelle', cat:'specials', name:'Black Truffle Tagliatelle', desc:'Hand-rolled pasta, parmesan, brown butter, shaved black truffle.', price:128, cal:640, tags:['Chef’s special'] },
+  { id:'lamb', cat:'specials', name:'Lamb Shoulder, 6-Hour', desc:'Slow-braised in red wine, polenta, gremolata, soft herbs.', price:142, cal:780, tags:['Chef’s special'], soldOut:true },
+  { id:'pizza', cat:'specials', name:'Wood-Fired Margherita', desc:'72-hour dough, San Marzano, fior di latte, basil, olive oil.', price:68, cal:720, tags:['Vegetarian'] },
+  { id:'negroni', cat:'drinks', name:'Negroni', desc:'Campari, sweet vermouth, gin, burnt orange peel.', price:62, cal:180, tags:[] },
+  { id:'cold', cat:'drinks', name:'Cold Brew', desc:'Single-origin, slow-steeped 14 hours. Black or with oat milk.', price:28, cal:15, tags:[] },
+  { id:'salad', cat:'food', name:'Heirloom Tomato Salad', desc:'Confit shallot, basil oil, sourdough crumb, aged balsamic.', price:58, cal:290, tags:['Vegetarian'] },
+  { id:'steak', cat:'food', name:'Wagyu Steak', desc:'MB7+, smoked bone marrow butter, watercress, café de Paris.', price:245, cal:820, tags:[] },
+  { id:'tart', cat:'desserts', name:'Lemon Tart', desc:'Torched Italian meringue, raspberry, shortbread crumb.', price:48, cal:430, tags:[] },
+  { id:'fondant', cat:'desserts', name:'Dark Chocolate Fondant', desc:'Salted caramel, malted milk ice cream. 12-minute wait.', price:54, cal:560, tags:[] },
+];
+const CATS = { specials:['Monthly Chef’s Specials','Monthly Specials'], drinks:['Monthly Special Drinks','Monthly Specials'], food:['Food','Food'], beverage:['Beverage','Beverage'], desserts:['Desserts','Desserts'] };
+const CATMAP = { specials:'Mains', food:'Mains', drinks:'Drinks', desserts:'Desserts' };
+const DEFAULT_LEAD = { id:'la-petite-maison', name:'La Petite Maison', mark:'LPM', cuisine:'French Mediterranean', area:'DIFC', table:'12',
+  currency:{ code:'AED', symbol:'AED', locale:'en-AE' }, serviceRate:0.125, heroImg:'', menuOverride:false,
+  phone:'+971 4 439 5700', website:'lpmrestaurants.com',
+  dishes: DISHES.map(d => ({ id:d.id, cat:CATMAP[d.cat]||'Mains', name:d.name, desc:d.desc, price:d.price })),
+  bill:[ ['burrata',1], ['crudo',1], ['tagliatelle',1], ['steak',1], ['negroni',2], ['tart',1] ] };
+let LEAD = DEFAULT_LEAD, LEADS = [{ id:'la-petite-maison', name:'La Petite Maison (sample)' }];
+const C = () => LEAD;
+const QP = () => T.qlubPlusAll !== false;
+// market details that follow the lead (currency decides the country)
+const MK = () => ({
+  AED:{ flag:'🇦🇪', dial:'+971', ph:'50 123 4567', demo:'50 228 7720', bank:'Emirates NBD', off:'15% off', sub:'Fridays · applied automatically when you pay with an eligible card', grad:'linear-gradient(135deg,#1F5FA8,#123E73)' },
+  SAR:{ flag:'🇸🇦', dial:'+966', ph:'50 123 4567', demo:'55 318 2240', bank:'Al Rajhi Bank', off:'15% off', sub:'Weekends · applied automatically when you pay with an eligible card', grad:'linear-gradient(135deg,#1D4E9A,#0E2E63)' },
+  GBP:{ flag:'🇬🇧', dial:'+44', ph:'7700 900123', demo:'7700 900461', bank:'Barclaycard', off:'15% off', sub:'Mon–Thu · applied automatically when you pay with an eligible card', grad:'linear-gradient(135deg,#00A9E0,#00395D)' },
+  EUR:{ flag:'🇪🇺', dial:'+34', ph:'612 345 678', demo:'612 480 119', bank:'Revolut', off:'10% off', sub:'Applied automatically when you pay with an eligible card', grad:'linear-gradient(135deg,#191C1F,#3A3F45)' },
+})[(LEAD.currency||{}).code] || { flag:'🌐', dial:'+1', ph:'555 123 4567', demo:'555 201 8890', bank:'Visa', off:'10% off', sub:'Applied automatically when you pay with an eligible card', grad:'linear-gradient(135deg,#1F5FA8,#123E73)' };
+let SEEN = new Set(), NOW = new Set();
+const once = k => { NOW.add(k); return !SEEN.has(k); };
+const qa = (k, cls) => once(k) ? cls : '';
+const BRANDS = {
+  lpm:{ name:'La Petite Maison', mono:'LPM', brand:'#0A7B4F', onBrand:'#ffffff', bg:'#FEF6DC', ink:'#4B2A1F', band:'#5A2E1C', font:'Montserrat', logoFont:'Cormorant Garamond',
+        phone:'+971 4 439 5700', email:'reservations@lpmdubai.ae', social:'@lpmdubai', web:'www.lpmrestaurants.com' },
+  neutral:{ name:'Your Restaurant', mono:'YR', brand:'#18161D', onBrand:'#ffffff', bg:'#F4F4F5', ink:'#18161D', band:'#2A2730', font:'Inter Tight', logoFont:'Playfair Display',
+        phone:'+971 4 000 0000', email:'hello@yourrestaurant.com', social:'@yourrestaurant', web:'www.yourrestaurant.com' },
+};
+const DEF = {
+  preset:'lpm', ...BRANDS.lpm, logo:'', heroImg:'', table:'12', currency:'AED',
+  payAt:true, menu:true, orderPay:true, btnOrder:'menu', cRoll:true, cCash:true, cBogo:true, cClub:false,
+  billStyle:'qlub', split:true, splitModes:'all', service:true, tableState:'fresh',
+  tips:true, tipSet:'10-12.5-15', tipDefault:1, popular:1, customTip:true, tipShare:false,
+  odf:'off', promo:true, vouchers:true, plus:true, wallets:true, gift:false, consent:true,
+  frame:true, chrome:'ios', qlubPlusAll:true, outcome:'success', rating:true, google:true, receipt:true, plusAfter:true,
+};
+const DEMO = window.QLUB_DEMO || null;   // set by each lead's own page: clean, locked demo
+const MOBILE = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+if (DEMO) document.body.classList.add('demo');
+const KEY = 'qlubLegacyFlow.v3';
+let T = load();
+function load(){ if (DEMO) return Object.assign({}, DEF, { qlubPlusAll: DEMO.qlubPlus === true }, MOBILE ? { frame:false, chrome:'none' } : {}); try{ const v = JSON.parse(localStorage.getItem(KEY)||'null'); return Object.assign({}, DEF, v||{}); }catch(e){ return Object.assign({}, DEF); } }
+function save(){ if (DEMO) return; try{ localStorage.setItem(KEY, JSON.stringify(T)); }catch(e){ toast('Image too large to remember after reload'); } }
+
+const fresh = () => ({ screen:'landing', cat:'specials', view:'list', cart:{}, placed:[], dishId:null, dishQty:1, nutri:false, face:null,
+  split:'full', selU:{}, people:4, paying:1, custom:'', tipMode:'pct', tipPct:null, tipCustom:'', tipOpen:false,
+  promoOpen:false, promoText:'', promoOk:false, promoErr:false, voucher:false, plusAdd:false, odfOn:true, odfInfo:false,
+  pm:'card', consentOn:true, sheet:null, sub:null, signed:false, otp:'', phoneNo:'', lang:'EN', extra:false,
+  paid:0, rating:0, fbSent:false, settled:false, paidOthers:null, ref:'' });
+let S = fresh(); S.screen = 'splash';
+let splT; function showSplash(){ S.screen='splash'; S.menuOpen=false; clearTimeout(splT); splT = setTimeout(() => { if (S.screen==='splash') go('landing'); }, 3200); }
+showSplash();
+
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => { const c = LEAD.currency || {}, sym = c.symbol || c.code || 'AED', v = (Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); return esc(sym) + (sym.length > 1 ? ' ' : '') + v; };
+const D = id => (LEAD.dishes || []).find(d => d.id === id) || { name:id, price:0 };
+const img = id => T.heroImg && id==='hero' ? T.heroImg : IMG[id];
+const bg = id => `background-image:url('${img(id)}')`;
+const ico = {
+  back:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  globe:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  receipt:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+  menu:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
+  x:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  chev:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  check:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  tag:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>',
+  card:'<svg width="22" height="16" viewBox="0 0 28 20" fill="none"><rect x="1" y="1" width="26" height="18" rx="3" stroke="#18161D" stroke-width="1.6"/><path d="M1 7h26" stroke="#18161D" stroke-width="1.6"/></svg>',
+  apple:'<svg width="15" height="17" viewBox="0 0 17 20" fill="currentColor"><path d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C3.6 4.8 2 5.8 1.1 7.3c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.7-1-2.7-4.2zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>',
+  gift:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18161D" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.6-3.4-5.6-3.6-5.6-1.2C6.4 8.4 12 8 12 8zm0 0c1.6-3.4 5.6-3.6 5.6-1.2C17.6 8.4 12 8 12 8z"/></svg>',
+};
+
+/* ================= bill maths ================= */
+function billLines(){
+  const lines = (LEAD.bill || []).map(([id,q]) => ({ id, q, name:D(id).name, unit:D(id).price }));
+  S.placed.forEach(p => { const l = lines.find(x => x.id === p.id); if (l) l.q += p.q; else lines.push({ id:p.id, q:p.q, name:D(p.id).name, unit:D(p.id).price }); });
+  if (S.extra) lines.push({ id:'espresso', q:2, name:'Espresso', unit:17.5 });
+  return lines;
+}
+function units(){ const u=[]; billLines().forEach(l => { for (let i=0;i<l.q;i++) u.push({ key:l.id+'#'+i, name:l.name + (l.q>1 ? ' · ' + (i+1) + ' of ' + l.q : ''), price:l.unit }); }); return u; }
+const rate = () => T.service ? (LEAD.serviceRate == null ? 0.125 : LEAD.serviceRate) : 0;
+const itemsSub = () => billLines().reduce((a,l) => a + l.q*l.unit, 0);
+const total = () => +(itemsSub()*(1+rate())).toFixed(2);
+function paidOthers(){ if (S.paidOthers != null) return S.paidOthers; return T.tableState === 'partial' ? 200 : 0; }
+const due = () => Math.max(0, +(total() - paidOthers()).toFixed(2));
+function share(m){
+  m = m || S.split;
+  if (m === 'items'){ const t = units().filter(u => S.selU[u.key]).reduce((a,u) => a+u.price, 0); return Math.min(+(t*(1+rate())).toFixed(2), due()); }
+  if (m === 'equally') return Math.min(+(total()*S.paying/Math.max(1,S.people)).toFixed(2), due());
+  if (m === 'custom'){ const v = parseFloat(S.custom); return isNaN(v) ? 0 : Math.min(v, due()); }
+  return due();
+}
+const tipOpts = () => T.tipSet.split('-').map(Number);
+function tipPct(){ return S.tipPct == null ? (T.tipDefault >= 0 ? tipOpts()[T.tipDefault] : 0) : S.tipPct; }
+function tip(){ if (!T.tips) return 0; if (S.tipMode === 'custom'){ const v = parseFloat(S.tipCustom); return isNaN(v) ? 0 : v; } return +(share()*tipPct()/100).toFixed(2); }
+const odfAmt = () => (T.odf !== 'off' && S.odfOn) ? +(share()*0.02).toFixed(2) : 0;
+const plusAmt = () => ((T.plus&&QP()) && S.plusAdd) ? Math.min(+(share()*0.15).toFixed(2), 30) : 0;
+const disc = () => (S.promoOk ? 10 : 0) + (S.voucher ? 10 : 0) + plusAmt();
+const youPay = () => Math.max(0, +(share() + tip() + odfAmt() + ((T.plus&&QP()) && S.plusAdd ? 19 : 0) - disc()).toFixed(2));
+
+/* ================= screens ================= */
+function topBar(withPay){
+  return `<div style="display:flex;align-items:center;gap:10px;">
+    <button class="pill" data-a="lang">${ico.globe}${esc(S.lang)}</button>
+    ${withPay && T.payAt ? `<button class="btn b-brand" data-a="payBill" style="flex:1;height:36px;font-size:15px;font-weight:500">Pay Bill</button>` : '<div style="flex:1"></div>'}
+    ${T.orderPay ? `<button class="circ" data-a="orders" aria-label="My orders">${ico.receipt}</button>` : ''}
+    <button class="circ" data-a="cats" aria-label="Menu">${ico.menu}</button>
+  </div>`;
+}
+function logoMark(size){
+  if (T.logo) return `<img src="${T.logo}" alt="" style="max-width:${size*1.6}px;max-height:${size}px;display:block;object-fit:contain">`;
+  return `<span style="font-family:'${esc(T.logoFont)}',serif;font-size:${Math.round(size*.42)}px;font-weight:600;letter-spacing:.04em;line-height:1">${esc(LEAD.mark)}</span>`;
+}
+const LG_WORDS = ['Offers','Rewards','Discounts','Vouchers','qlub+'];
+function landing(){
+  const WORDS = QP() ? LG_WORDS : LG_WORDS.filter(w => w !== 'qlub+');
+  const card = (bgc, ring, inner, act, sh) => `<div data-a="${act}" style="cursor:pointer;flex:none;width:152px;height:76px;border-radius:14px;background:${bgc};padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;scroll-snap-align:start;box-shadow:0 4px 12px ${sh||'rgba(0,0,0,.3)'},inset 0 0 0 1px ${ring}">${inner}</div>`;
+  const cards = [];
+  if (T.cRoll) cards.push(card('linear-gradient(160deg,#25302A,#182019 65%,#141A16)','rgba(123,240,60,.32)',
+    `<span style="position:absolute;right:-40px;top:-44px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(123,240,60,.1),transparent 70%);filter:blur(6px);animation:qglint 3.4s ease-in-out infinite;pointer-events:none"></span>
+     <span style="position:relative;display:inline-flex;align-items:center;gap:5px;height:17px;padding:0 8px 0 5px;border-radius:9px;background:rgba(123,240,60,.16);box-shadow:inset 0 0 0 1px rgba(123,240,60,.34);align-self:flex-start"><span style="width:12px;height:12px;border-radius:3.5px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:2px"><span style="grid-area:1/1;place-self:center;width:2px;height:2px;border-radius:50%;background:#0C1A10"></span><span style="grid-area:2/2;place-self:center;width:2px;height:2px;border-radius:50%;background:#0C1A10"></span><span style="grid-area:3/3;place-self:center;width:2px;height:2px;border-radius:50%;background:#0C1A10"></span></span><span style="font-size:8.5px;font-weight:600;color:#7BF03C;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap">The roll</span></span>
+     <span style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:7px"><span style="min-width:0"><b style="display:block;font-family:'Inter Tight';font-size:15px;font-weight:600;color:#fff;letter-spacing:-.03em;line-height:1;white-space:nowrap">Whole bill back</b><span style="display:block;font-size:9px;font-weight:500;color:rgba(233,247,224,.6);margin-top:4px;white-space:nowrap">Up to ${money(total())}</span></span><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:10px;background:#7BF03C"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="#08140A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>`, 'teaser', 'rgba(0,0,0,.4)'));
+  if ((T.cCash&&QP())) cards.push(card('linear-gradient(146deg,#3D0F78 0%,#2A0954 44%,#170430 100%)','rgba(196,158,255,.22)',
+    `<span style="position:absolute;right:-16px;top:-8px;width:88px;height:88px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,201,92,.34),transparent 70%);pointer-events:none"></span><span style="position:absolute;left:-24px;bottom:-34px;width:86px;height:86px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(168,111,255,.28),transparent 72%);pointer-events:none"></span><img src="assets/cashback-coin.png" alt="" style="position:absolute;right:-8px;top:-8px;width:56px;height:56px;filter:drop-shadow(0 6px 12px rgba(12,2,28,.6));pointer-events:none"><img src="assets/qlub-plus-white.png" alt="qlub+" style="position:relative;width:30px;opacity:.92">
+     <span style="position:relative"><b style="display:block;font-family:'Inter Tight';font-size:15px;font-weight:700;color:#fff">1% cashback</b><span style="font-size:9px;font-weight:600;color:rgba(226,208,255,.82)">Log in to earn ›</span></span>`, 'login', 'rgba(23,4,48,.32)'));
+  if ((T.cBogo&&QP())) cards.push(card('linear-gradient(150deg,#4A1608 0%,#7A2A0C 52%,#311004 100%)','rgba(255,178,102,.26)',
+    `<span style="position:absolute;right:-34px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(255,178,102,.24),transparent 70%);filter:blur(4px);animation:qglint 3.4s ease-in-out infinite;pointer-events:none"></span><span style="position:relative;align-self:flex-start;display:inline-flex;align-items:center;height:17px;padding:0 8px;border-radius:9px;background:rgba(255,178,102,.16);box-shadow:inset 0 0 0 1px rgba(255,178,102,.34);font-size:8.5px;font-weight:700;color:#FFC48A;letter-spacing:.08em">1 + 1</span>
+     <span style="position:relative"><b style="display:block;font-family:'Inter Tight';font-size:15px;font-weight:600;color:#fff;letter-spacing:-.03em">Free main</b><span style="font-size:9.5px;color:rgba(255,226,200,.62)">Buy one, get one · qlub+</span></span>`, 'plus', 'rgba(49,16,4,.34)'));
+  if (T.cClub) cards.push(card('linear-gradient(150deg,#3A2A12,#1A1207 62%,#100D08)','rgba(255,201,92,.22)',
+    `<span style="position:relative;font-size:8.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62)">${esc(LEAD.name)} club</span>
+     <span style="position:relative;display:flex;align-items:flex-end;justify-content:space-between"><span><b style="display:block;font-family:'Inter Tight';font-size:15px;font-weight:600;color:#fff">Join the club</b><span style="font-size:9px;color:rgba(255,255,255,.6)">Earn coins every visit</span></span><span style="height:22px;padding:0 9px;border-radius:11px;background:#fff;color:#14100A;font-size:10.5px;font-weight:700;display:flex;align-items:center">Join</span></span>`, 'login'));
+  const primary = T.billStyle === 'brand' ? 'var(--brand)' : '#0E0D12', onP = T.billStyle === 'brand' ? 'var(--on-brand)' : '#fff';
+  const payBtn = T.payAt ? `<button data-a="payBill" style="order:${T.btnOrder==='pay'?0:1};border:none;width:100%;height:54px;border-radius:16px;background:${T.btnOrder==='pay'?primary:'#F4F3F7'};color:${T.btnOrder==='pay'?onP:'#18161D'};font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:${T.btnOrder==='pay'?'0 12px 28px rgba(14,13,18,.24)':'none'}"><img src="assets/${T.btnOrder==='pay'?'qlub-mark-dots-white':'qlub-mark-black'}.svg" alt="" style="width:15px;height:15px">${paidOthers()>0.01?'Pay the remaining':'Pay with qlub'} · <span class="num">${money(due())}</span></button>` : '';
+  const menuBtn = (T.menu || T.orderPay) ? `<button data-a="openMenu" style="order:${T.btnOrder==='pay'?1:0};border:none;width:100%;height:54px;border-radius:16px;background:${T.btnOrder==='pay'?'#F4F3F7':primary};color:${T.btnOrder==='pay'?'#18161D':onP};font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>${T.orderPay?'Order now':'View menu'}</button>` : '';
+  return `<div class="scr ns" style="display:flex;flex-direction:column;background:#09070F;overflow:hidden">${teaser()}
+    <div style="position:relative;flex:1;min-height:300px;overflow:hidden">
+      <div style="position:absolute;inset:0;background:url('${T.heroImg || LEAD.heroImg || 'assets/restaurant-interior.jpg'}') center/cover no-repeat"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,14,.42) 0%,rgba(8,6,14,0) 30%,rgba(8,6,14,.25) 62%,rgba(8,6,14,.82) 100%)"></div>
+      <div style="position:absolute;top:var(--top);left:20px;right:20px;display:flex;align-items:center;justify-content:space-between">
+        <button data-a="lang" class="pr95" style="border:none;display:flex;align-items:center;gap:7px;height:34px;padding:0 12px 0 4px;border-radius:17px;background:rgba(238,235,230,.78);backdrop-filter:blur(20px);font-size:13px;font-weight:600;color:#18161D"><span style="width:26px;height:26px;border-radius:50%;background:rgba(24,22,29,.07);display:flex;align-items:center;justify-content:center">${ico.globe}</span>${esc(S.lang)}</button>
+        <div style="display:flex;gap:8px;align-items:center">
+          ${T.cRoll ? `<span style="position:relative;display:flex;flex:none"><span style="position:absolute;inset:-16px;border-radius:50%;background:radial-gradient(circle,rgba(123,240,60,.2),transparent 70%);filter:blur(8px);animation:qhalo 3.2s ease-in-out infinite;pointer-events:none"></span><button data-a="teaser" class="pr92" aria-label="See tonight's prizes" style="position:relative;z-index:1;cursor:pointer;border:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(120% 120% at 26% 8%,#7BF03C 0%,#3CBF86 42%,#0B1512 100%);padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 6px 18px rgba(85,230,25,.45),inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(85,230,25,.5)"><span style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(255,255,255,.16) 0 12.5%,transparent 12.5% 25%,rgba(255,255,255,.16) 25% 37.5%,transparent 37.5% 50%,rgba(255,255,255,.16) 50% 62.5%,transparent 62.5% 75%,rgba(255,255,255,.16) 75% 87.5%,transparent 87.5% 100%);animation:qringspin 5.5s linear infinite;pointer-events:none"></span><span style="position:relative;width:16px;height:16px;border-radius:4.5px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:2.5px;transform:rotate(-9deg)"><span style="grid-area:1/1;place-self:center;width:2.7px;height:2.7px;border-radius:50%;background:#0C1A10"></span><span style="grid-area:2/2;place-self:center;width:2.7px;height:2.7px;border-radius:50%;background:#0C1A10"></span><span style="grid-area:3/3;place-self:center;width:2.7px;height:2.7px;border-radius:50%;background:#0C1A10"></span></span></button><span style="position:absolute;top:44px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none"><span style="position:relative;display:block;animation:qtip 7s ease-in-out infinite"><span style="position:absolute;top:-3.5px;left:50%;margin-left:-4.5px;width:9px;height:9px;border-radius:2px;background:#0B1410;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(123,240,60,.18)"></span><span style="position:relative;display:flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:16px;background:#0B1410;box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 0 0 1px rgba(123,240,60,.24);white-space:nowrap"><span style="display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;flex:none;background:#7BF03C"></span><span style="font-family:'Inter Tight';font-size:12px;font-weight:500;color:#fff;letter-spacing:-.015em">Free roll</span></span><span style="font-size:11.5px;font-weight:500;color:#9CF96A;letter-spacing:-.01em">after you pay</span></span></span></span></span>` : ''}
+          ${S.signed ? `<button data-a="account" style="border:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);color:#fff;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)">M</button>`
+            : `<div data-a="login" class="pr95" style="cursor:pointer;display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:18px;background:rgba(238,235,230,.78);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 4px 14px rgba(0,0,0,.18);white-space:nowrap"><span id="lgShell" style="position:relative;display:inline-block;height:18px;vertical-align:middle;width:66px;flex:none">${WORDS.map((w,i) => `<span class="lgw"><span class="${i===(S.lgStep||0)%WORDS.length?'on':''}">${esc(w)}</span></span>`).join('')}</span><span style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;font-size:13px;font-weight:600;color:#18161D"><span style="width:1px;height:13px;background:rgba(24,22,29,.22)"></span>Login</span></div>`}
+        </div></div>
+      <div style="position:absolute;left:24px;right:24px;bottom:44px">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.72)">Welcome to</div>
+        <div style="font-family:var(--font),'Inter Tight',sans-serif;font-size:36px;font-weight:600;letter-spacing:-.03em;color:#fff;line-height:1.08;margin-top:8px;text-wrap:balance">${esc(LEAD.name)}</div>
+        <div style="font-size:14px;color:rgba(255,255,255,.64);margin-top:11px">Table ${esc(LEAD.table)}</div>
+      </div>
+    </div>
+    <div style="flex:none;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px calc(var(--bot) + 6px);margin-top:-24px;position:relative;color:#18161D;font-family:'Inter Tight',sans-serif">
+      ${cards.length ? `<div style="margin-bottom:14px"><div id="offers" class="ns" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0 -20px;padding:0 20px;scroll-padding-inline:20px">${cards.join('')}</div>${cards.length > 1 ? `<div id="odots" style="display:flex;justify-content:center;gap:6px;margin-top:12px">${cards.map((c,i) => `<span style="width:${i===0?18:6}px;height:6px;border-radius:3px;background:${i===0?'#18161D':'rgba(20,16,40,.2)'};transition:width .25s,background .25s"></span>`).join('')}</div>` : ''}</div>` : ''}
+      ${!T.payAt && !(T.menu||T.orderPay) ? `<div style="padding:18px 20px;border-radius:16px;background:#F7F6FA;text-align:center;font-size:13px;color:#6a6774">This venue isn't taking orders or payments here right now.</div>` : ''}
+      <div style="display:flex;flex-direction:column;gap:9px">${menuBtn}${payBtn}</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:16px"><img src="assets/qlub-logo-plum-gap.svg" alt="qlub" style="width:56px"><div style="font-size:11.5px;text-align:center;color:#5B4B68">By using qlub you accept our <b style="color:#350D4B">Terms and Conditions</b></div></div>
+    </div></div>`;
+}
+
+const CUBE_TF = { 1:'rotateY(0deg)', 2:'rotateX(90deg)', 3:'rotateY(90deg)', 4:'rotateY(-90deg)', 5:'rotateX(-90deg)', 6:'rotateY(180deg)' };
+const FACES = { 1:['2/2'], 2:['1/1','3/3'], 3:['1/1','2/2','3/3'], 4:['1/1','1/3','3/1','3/3'], 5:['1/1','1/3','2/2','3/1','3/3'], 6:['1/1','1/3','2/1','2/3','3/1','3/3'] };
+const CUBE_BG = { 1:'linear-gradient(148deg,#FFFFFF,#F5F5F8 55%,#E8E8EF)', 2:'linear-gradient(148deg,#FFFFFF,#FAFAFC 55%,#F0F0F5)', 3:'linear-gradient(148deg,#FAFAFC,#F0F0F5 55%,#E3E3EC)', 4:'linear-gradient(148deg,#F5F5F8,#E9E9F1 55%,#DBDBE5)', 5:'linear-gradient(148deg,#F0F0F5,#E3E3EC 55%,#D3D3DF)', 6:'linear-gradient(148deg,#F8F8FB,#ECECF3 55%,#DFDFE9)' };
+const CUBE_LIME = { 1:'radial-gradient(125% 105% at 26% 14%,#D6FFB4 0%,#9BF35F 30%,#5FC91F 68%,#3B9E14 100%)', 2:'radial-gradient(125% 105% at 26% 14%,#DAFFBA 0%,#A0F665 30%,#63CD23 68%,#3EA317 100%)', 3:'radial-gradient(125% 105% at 26% 14%,#D0FCAC 0%,#95EF57 30%,#59C31A 68%,#379810 100%)', 4:'radial-gradient(125% 105% at 26% 14%,#DDFFC0 0%,#A4F86B 30%,#67D127 68%,#41A81A 100%)', 5:'radial-gradient(125% 105% at 26% 14%,#CAFAA4 0%,#8FEB50 30%,#54BE15 68%,#33930D 100%)', 6:'radial-gradient(125% 105% at 26% 14%,#E1FFC7 0%,#A9FA72 30%,#6BD52B 68%,#45AD1E 100%)' };
+function cube(lime, anim){
+  const faces = [1,2,3,4,5,6].map(v => `<span style="position:absolute;inset:0;border-radius:15px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;transform:${CUBE_TF[v]} translateZ(30px);background:${(lime?CUBE_LIME:CUBE_BG)[v]};box-shadow:${lime?'inset 0 0 0 1px rgba(216,255,190,.5),inset 0 -11px 20px rgba(12,52,4,.4),inset 0 6px 11px rgba(240,255,224,.35),0 8px 18px rgba(14,60,6,.4)':'inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -11px 20px rgba(60,70,58,.22),inset 0 6px 11px rgba(255,255,255,.8),0 8px 18px rgba(0,0,0,.34)'}">${FACES[v].map(g => `<span style="grid-area:${g};place-self:center;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 34% 28%,${lime?'#1B4A0C,#08210A':'#3A4438,#151C15'} 62%);box-shadow:inset 0 -1.5px 2px rgba(0,0,0,.3)"></span>`).join('')}</span>`).join('');
+  return `<span style="position:relative;width:60px;height:60px;perspective:780px;display:block"><span style="position:absolute;inset:0;display:block;animation:qherofloat 3.6s ease-in-out infinite"><span style="position:absolute;inset:0;display:block;transform-style:preserve-3d;animation:${anim}">${faces}</span></span></span>`;
+}
+const P_MEAL = 'M8 3v7M6 3v3.4a2 2 0 004 0V3M16.5 3c-1.8 1.8-1.8 4.6 0 6.2V21M8 10v11', P_VCH = 'M4 9.5V7.6a1 1 0 011-1h14a1 1 0 011 1v1.9a2.5 2.5 0 000 5v1.9a1 1 0 01-1 1H5a1 1 0 01-1-1v-1.9a2.5 2.5 0 000-5zM12 7.6v8.8';
+const IE = (d, c) => `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="${d}" stroke="${c}" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const phoneOk = () => String(S.tPhone||'').replace(/\D/g,'').length >= 9;
+function teaser(){
+  if (!S.teaser) return '';
+  const mid = (amt) => ({ roll:'', reward: money(amt).replace(/\.00$/,'') + ' Voucher', label:'qlub wallet · next visit', ico:P_VCH, tileBg:'#F1F0F5', icoC:'#4A4855', bg:'transparent', totalBg:'#F4F3F7', rollC:'#6B6A78', rewC:'#18161D', noteC:'#A5A3B0' });
+  const rows = [ { roll:'12', reward:'Free meal', label:'the whole bill', ico:P_MEAL, tileBg:'rgba(42,156,107,.14)', icoC:'#12673F', bg:'rgba(42,156,107,.1)', totalBg:'rgba(42,156,107,.14)', rollC:'#12673F', rewC:'#12673F', noteC:'#2A9C6B' }, Object.assign(mid(50), { roll:'10–11' }), Object.assign(mid(25), { roll:'7–9' }) ];
+  const ok = phoneOk();
+  return `<div class="qdark ${qa('teaser','')}" style="position:absolute;inset:0;z-index:40;overflow:hidden;background:radial-gradient(130% 130% at 20% -20%,rgba(123,240,60,.14) 0%,rgba(123,240,60,.075) 34%,rgba(123,240,60,.026) 62%,rgba(123,240,60,0) 100%),#0B120E;animation:qfade .3s ease both;display:flex;flex-direction:column;padding:calc(var(--top) + 6px) 22px calc(var(--bot) + 8px);color:#F2FFE9;font-family:'Inter',sans-serif">
+    <span style="position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(112deg,transparent 6%,rgba(214,255,196,.06) 23%,transparent 34%,rgba(214,255,196,.032) 44%,transparent 55%,rgba(214,255,196,.05) 67%,transparent 80%)"></span>
+    <svg preserveAspectRatio="none" style="position:absolute;inset:-6%;width:112%;height:112%;opacity:.14;mix-blend-mode:screen;pointer-events:none;animation:qgrain 9s steps(3,end) infinite"><filter id="qgrain1" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#qgrain1)"></rect></svg>
+    <div style="position:relative;display:flex;align-items:center;justify-content:flex-end;flex:none"><button data-a="closeTeaser" class="pr92" aria-label="Close" style="cursor:pointer;border:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;padding:0"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="rgba(240,250,232,.8)" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div style="position:relative;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column">
+      <div style="position:relative;flex:none;height:88px;display:flex;align-items:flex-end;justify-content:center;gap:28px;margin-top:22px">
+        <span style="position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(123,240,60,.15),transparent 66%);filter:blur(6px);pointer-events:none"></span>
+        <span style="position:absolute;bottom:14px;width:150px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.4),transparent 72%);filter:blur(7px);pointer-events:none;animation:qheroshade 3.6s ease-in-out infinite"></span>
+        ${cube(false,'qherotumble 9s cubic-bezier(.45,0,.55,1) infinite')}${cube(true,'qherotumble2 10.5s cubic-bezier(.45,0,.55,1) infinite')}
+      </div>
+      <div style="position:relative;flex:none;margin-top:26px"><div style="position:relative">
+        <span style="position:absolute;left:-10px;top:6px;width:250px;height:80px;border-radius:50%;background:radial-gradient(ellipse,rgba(123,240,60,.22),transparent 70%);filter:blur(26px);animation:qbloom 4.6s ease-in-out infinite;pointer-events:none"></span>
+        <div style="position:relative;font-family:'Inter Tight';font-size:38px;font-weight:500;letter-spacing:-.04em;line-height:.96;color:#F2FFE9;text-shadow:0 0 20px rgba(123,240,60,.4),0 0 56px rgba(85,230,25,.24);text-wrap:balance">Let’s roll!</div></div>
+        <div style="margin-top:9px;font-size:13px;line-height:1.45;letter-spacing:-.01em;color:rgba(233,247,224,.62);text-wrap:pretty">Pay the bill, then roll two dice. The total is your reward. A 12 means dinner is free.</div></div>
+      <div style="position:relative;margin-top:13px">
+        <div style="border-radius:18px;background:#fff;padding:5px;display:flex;flex-direction:column;box-shadow:0 16px 36px rgba(0,0,0,.3)">${rows.map(R => `<div style="display:flex;align-items:center;gap:10px;height:44px;padding:0 11px;border-radius:13px;background:${R.bg}"><span class="num" style="flex:none;min-width:46px;height:26px;padding:0 8px;border-radius:9px;background:${R.totalBg};display:flex;align-items:center;justify-content:center;font-family:'Inter Tight';font-size:13.5px;font-weight:600;letter-spacing:-.02em;color:${R.rollC}">${R.roll}</span><span style="flex:1"></span><span style="flex:none;display:flex;align-items:center;gap:9px"><span style="flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span style="font-family:'Inter Tight';font-size:16px;font-weight:500;letter-spacing:-.025em;line-height:1;color:${R.rewC}">${R.reward}</span><span style="font-size:9.5px;letter-spacing:-.005em;color:${R.noteC}">${R.label}</span></span><span style="flex:none;width:28px;height:28px;border-radius:9px;background:${R.tileBg};display:flex;align-items:center;justify-content:center">${IE(R.ico,R.icoC)}</span></span></div>`).join('')}</div>
+        <div style="position:relative;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:9px;height:32px;border-radius:11px;background:rgba(255,255,255,.045)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="6.5" width="18" height="12" rx="2.4" stroke="rgba(233,247,224,.55)" stroke-width="1.6"/><path d="M3 10.5h18" stroke="rgba(233,247,224,.55)" stroke-width="1.6"/></svg><span style="font-size:11px;color:rgba(233,247,224,.5)">Pay</span>
+          <svg width="10" height="10" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="rgba(233,247,224,.24)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="display:flex;align-items:center;gap:3px"><span style="width:11px;height:11px;border-radius:3px;background:#fff;transform:rotate(-11deg)"></span><span style="width:11px;height:11px;border-radius:3px;background:#7BF03C;transform:rotate(9deg)"></span></span><span style="font-size:11px;color:rgba(233,247,224,.5)">Roll</span>
+          <svg width="10" height="10" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="rgba(233,247,224,.24)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 9A2 2 0 016 7h12a2 2 0 012 2v7a2 2 0 01-2 2H6a2 2 0 01-2-2V9z" stroke="#9CF96A" stroke-width="1.6"/><path d="M15.5 12.5h3" stroke="#9CF96A" stroke-width="1.6" stroke-linecap="round"/></svg><span style="font-size:11px;color:#9CF96A">Win</span></div>
+      </div>
+    </div>
+    <div style="position:relative;flex:none;margin-top:14px">
+      <div id="tField" style="display:flex;align-items:center;gap:12px;height:60px;padding:0 18px;border-radius:19px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1.5px ${ok?'rgba(123,240,60,.45)':'rgba(255,255,255,.12)'};transition:box-shadow .18s">
+        <span style="font-size:15px;line-height:1;flex:none">${MK().flag}</span><span class="num" style="flex:none;font-size:15px;font-weight:600;color:#fff">${MK().dial}</span><span style="flex:none;width:1px;height:22px;background:rgba(255,255,255,.14)"></span>
+        <input id="tPhone" value="${esc(S.tPhone||'')}" inputmode="numeric" placeholder="${MK().ph}" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:'Inter';font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;color:#fff;letter-spacing:.01em"></div>
+      <button id="tGo" data-a="enroll" class="pr98" style="margin-top:9px;width:100%;cursor:pointer;border:none;height:54px;border-radius:18px;background:${ok?'#7BF03C':'rgba(255,255,255,.1)'};color:${ok?'#08140A':'rgba(233,247,224,.45)'};font-family:'Inter Tight';font-size:15px;font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s,background .2s"><span id="tGoL">${ok?'Count me in · view bill':'Enter your number'}</span><svg width="14" height="14" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <button data-a="closeTeaser" style="position:relative;flex:none;cursor:pointer;border:none;background:none;width:100%;height:38px;min-height:38px;margin-top:4px;font-family:inherit;font-size:12.5px;font-weight:500;color:rgba(233,247,224,.45)">Not now</button>
+  </div>`;
+}
+function splash(){
+  return `<div class="scr" style="background:#09070F;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:qfade .5s ease">
+    <div style="position:absolute;top:50%;left:50%;width:380px;height:380px;transform:translate(-50%,-58%);border-radius:50%;background:radial-gradient(circle,rgba(150,42,245,.34),rgba(110,2,192,.1) 44%,transparent 70%);filter:blur(10px);animation:qbreath 3.6s ease-in-out infinite"></div>
+    <img src="assets/qlub-logo-white.svg" alt="qlub" style="width:140px;height:auto;position:relative">
+    <div style="width:116px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:40px;position:relative"><div style="position:absolute;inset:0;width:50%;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);animation:qload 1.4s ease-in-out infinite"></div></div>
+    <div style="position:absolute;bottom:94px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.42)">Preparing your bill</div></div>`;
+}
+function paidFlash(){
+  return `<div class="scr" style="overflow:hidden;background:linear-gradient(168deg,#3A1063 0%,#22093C 55%,#14061F 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-family:'Inter Tight',sans-serif">
+    <span style="position:absolute;top:22%;left:50%;transform:translateX(-50%);width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(35,210,123,.2),transparent 65%);pointer-events:none"></span>
+    <span style="position:relative;width:82px;height:82px;border-radius:50%;background:linear-gradient(140deg,#23D27B,#0A8B49);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 44px rgba(11,143,77,.55);animation:qpop .5s cubic-bezier(.16,1,.3,1)"><span style="position:absolute;inset:-10px;border-radius:50%;border:1.5px solid rgba(35,210,123,.3);animation:qring 1.4s ease-out infinite"></span><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div style="position:relative;text-align:center;animation:qrise .5s ease .1s both"><div style="font-size:24px;font-weight:600;color:#fff;letter-spacing:-.025em">Payment successful</div><div class="num" style="font-size:15px;color:rgba(255,255,255,.55);margin-top:7px;letter-spacing:-.01em">${money(S.paid)} · ${esc(LEAD.name)}</div></div></div>`;
+}
+function menuOverlay(){
+  if (!S.menuOpen) return '';
+  return `<div style="position:absolute;inset:0;z-index:60;background:#f8f8fb;animation:fade .3s"><iframe src="product-v2/index.html?embed=1&lead=${encodeURIComponent(LEAD.id)}${QP()?'':'&qp=0'}" title="Next Gen menu" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+</div>`;
+}
+/* ---------- LEGACY BILL ---------- */
+function billScreen(){
+  const lines = billLines(), full = S.split === 'full', branded = T.billStyle === 'brand';
+  const tipsOn = T.tips, opts = tipOpts(), curPct = S.tipMode === 'pct' ? tipPct() : null;
+  const methods = [['card','Card']].concat(T.wallets ? [['apple','Apple Pay'],['gpay','Google Pay']] : []).concat(T.gift ? [['gift','Gift card']] : []);
+  const diff = +(youPay() - share() - tip()).toFixed(2);
+  const ctaLabel = S.pm === 'apple' ? `Pay with <span style="display:inline-flex;align-items:center;gap:2px">${ico.apple}Pay</span>` : S.pm === 'gpay' ? 'Pay with <b style="color:#8AB4F8">G</b>Pay' : S.pm === 'gift' ? 'Pay with gift card' : 'Pay by card';
+  const partial = paidOthers() > 0.01;
+  return `<div class="scr ns lg ${branded?'branded':''}">
+    <div style="position:relative;height:calc(var(--top) + 120px);background:#2A1C3D url('${T.heroImg || LEAD.heroImg || IMG.interior}') center/cover no-repeat">
+      <div style="position:absolute;top:var(--top);left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="display:flex;gap:8px"><button data-a="home" aria-label="Back" style="border:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:#18161D">${ico.back}</button><button data-a="lang" style="border:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:rgba(255,255,255,.9);font-size:13px;font-weight:600;color:#18161D">${ico.globe}${esc(S.lang)}</button></div>
+        <div style="display:flex;align-items:center;gap:10px;height:34px;padding:0 13px;border-radius:17px;background:rgba(255,255,255,.9);font-size:13px;font-weight:600;color:#18161D">
+          ${T.vouchers ? `<span data-a="vouchers" style="cursor:pointer;display:flex;align-items:center;gap:5px">${ico.tag}Vouchers</span><span style="width:1px;height:14px;background:rgba(20,16,40,.18)"></span>` : ''}
+          <span data-a="${S.signed?'account':'login'}" style="cursor:pointer">${S.signed?'Account':'Login'}</span></div></div></div>
+    <div style="position:relative;margin-top:-26px;background:#fff;border-radius:26px 26px 0 0;padding:52px 0 var(--bot)">
+      <div style="position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:76px;height:76px;border-radius:18px;background:${T.logo?'#fff':'var(--band)'};color:#fff;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:hidden">${logoMark(T.logo?56:58)}${T.logo?'':`<span style="font-size:6px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.7);text-transform:uppercase;text-align:center;padding:0 4px">${esc(LEAD.name)}</span>`}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px 14px;border-bottom:1px solid #F0F0F2">
+        <div style="font-size:16px;font-weight:600">Table: TABLE ${esc(LEAD.table)}</div>
+        <div style="display:flex;gap:8px">${T.vouchers ? `<button data-a="vouchers" aria-label="Offers" style="width:36px;height:36px;border-radius:50%;border:1px solid #E3E4E6;background:#fff;display:flex;align-items:center;justify-content:center">${ico.tag}</button>` : ''}${(T.orderPay||T.menu) ? `<button data-a="cats" aria-label="Menu" style="width:36px;height:36px;border-radius:50%;border:1px solid #E3E4E6;background:#fff;display:flex;align-items:center;justify-content:center">${ico.menu}</button>` : ''}</div></div>
+      <div style="display:flex;flex-direction:column;padding:4px 20px;border-bottom:1px solid #F0F0F2">${lines.map(l => `<div style="display:flex;align-items:center;gap:10px;padding:9px 0"><span class="num" style="flex:none;min-width:26px;height:22px;padding:0 6px;border-radius:6px;background:#F4F4F5;font-size:12px;display:flex;align-items:center;justify-content:center">${l.q}</span><span style="flex:1;font-size:14px">${esc(l.name)}${l.id==='espresso'?' <b style="color:#A86A00;font-size:11px">NEW</b>':''}</span><span class="num" style="font-size:14px;color:#6a6774">${money(l.q*l.unit)}</span></div>`).join('')}</div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding:14px 20px 4px">
+        <div class="lgrow"><span>Subtotal</span><span class="num">${money(itemsSub())}</span></div>
+        ${T.service ? `<div class="lgrow"><span>Service charge (${+(rate()*100).toFixed(1)}%)</span><span class="num">${money(itemsSub()*rate())}</span></div>` : ''}
+        <div class="lgrow" style="color:#18161D"><span>Total bill</span><span class="num">${money(total())}</span></div>
+        ${partial ? `<div class="lgrow" style="color:#0B8F4D"><span>Paid by others at the table</span><span class="num">−${money(paidOthers())}</span></div>` : ''}
+      </div>
+      <div class="lgsep" style="padding:20px 20px 16px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px"><span style="font-size:16px;font-weight:600">${full ? (partial?'Left to pay':'Payable amount') : 'Your share'}</span><span class="num" style="font-size:16px;font-weight:600">${money(share())}</span></div>
+        <div style="font-size:12px;color:#6a6774;margin-top:4px">${full ? 'Inclusive of taxes and charges' : esc(splitNote())}</div>
+        <div style="display:flex;gap:8px;margin-top:16px">${T.split ? `<button class="ob ${full?'':'on'}" data-a="split">${full?'Split bill':'Edit split'}</button>` : ''}<button class="ob ${full?'on':''}" data-a="payFully">Pay fully</button></div>
+      </div>
+      ${tipsOn ? `<div class="lgsep" style="padding:20px 20px 18px">
+        <div style="font-size:16px;font-weight:600">Your tip matters!</div>
+        <div style="font-size:12px;color:#6a6774;margin-top:4px">${T.tipDefault>=0?'Default tip selected. Tap to change or remove.':'Select a tip for the team.'}</div>
+        <div style="font-size:14px;margin-top:14px">Tip amount: <span class="num">${money(tip())}</span></div>
+        <div style="display:flex;gap:8px;margin-top:16px">${opts.map((p,i) => `<button class="tipb ${curPct===p?'on':''}" data-a="tip" data-v="${p}">${T.popular===i?'<span class="pop">Most Popular</span>':''}<b>${p}%</b><small class="num">${money(share()*p/100)}</small>${curPct===p?`<span data-a="tipClear" aria-label="Remove tip" style="position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:#18161D;color:#fff;display:flex;align-items:center;justify-content:center">${ico.x.replace(/14/g,'10')}</span>`:''}</button>`).join('')}</div>
+        ${T.tipShare ? '<div style="margin-top:14px;font-size:12px;color:#6a6774">Tips are shared equally between the kitchen and floor team.</div>' : ''}
+        ${T.customTip ? `<div style="display:flex;align-items:center;gap:12px;margin-top:18px;font-size:12px;color:#6a6774"><span style="flex:1;height:1px;background:#E3E4E6"></span>Or<span style="flex:1;height:1px;background:#E3E4E6"></span></div>
+          ${S.tipOpen ? `<div style="display:flex;align-items:center;gap:10px;margin-top:12px;height:50px;padding:0 14px;border:1.5px solid var(--lgbtn);border-radius:12px"><span style="color:#6a6774">${esc((LEAD.currency||{}).symbol||'AED')}</span><input id="tipIn" value="${esc(S.tipCustom)}" inputmode="decimal" placeholder="Enter tip amount" style="flex:1;border:none;outline:none;font-size:16px;background:transparent"><button data-a="tipDone" style="border:none;background:none;font-weight:600">Done</button></div>`
+          : `<button data-a="tipOpen" style="width:100%;height:46px;margin-top:12px;border-radius:23px;border:1px solid #E3E4E6;background:#fff;font-size:14.5px;font-weight:500">${S.tipMode==='custom'&&tip()>0?'Custom tip · '+money(tip()):'Pay custom tip'}</button>`}` : ''}
+      </div>` : ''}
+      ${T.promo && full ? `<div class="lgsep" style="padding:16px 20px"><div style="border:1px solid #E3E4E6;border-radius:12px">
+        <button data-a="promoToggle" style="width:100%;height:52px;border:none;background:none;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14.5px;text-align:left">${ico.tag}<span style="flex:1">${S.promoOk?'Promo code applied · '+esc(S.promoText.toUpperCase()):'Add promo code'}</span><span style="transform:rotate(${S.promoOpen?270:90}deg);display:flex">${ico.chev}</span></button>
+        ${S.promoOpen ? `<div style="display:flex;align-items:center;gap:10px;padding:0 16px 14px"><input id="promoIn" value="${esc(S.promoText)}" placeholder="Enter code" style="flex:1;height:44px;border:1px solid ${S.promoErr?'#D92D20':'#E3E4E6'};border-radius:10px;padding:0 12px;font-size:16px;outline:none"><button data-a="promoApply" style="height:44px;padding:0 16px;border:none;border-radius:10px;background:#18161D;color:#fff;font-weight:600">${S.promoOk?'Remove':'Submit'}</button></div>${S.promoErr?'<div style="padding:0 16px 12px;font-size:12px;color:#D92D20">This code isn’t valid. Try WELCOME10.</div>':''}` : ''}
+      </div></div>` : ''}
+      ${(T.plus&&QP()) ? `<div class="lgsep" style="padding:16px 20px"><button data-a="plus" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid ${S.plusAdd?'#7A00D4':'#ECE6F6'};background:${S.plusAdd?'rgba(122,0,212,.05)':'#FAF7FE'};text-align:left"><img src="media/qlub-plus.png" alt="qlub+" style="height:16px;width:auto;flex:none"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600;color:#18161D">${S.plusAdd?'qlub+ savings applied':'Save on this bill with qlub+'}</span><span style="font-size:12px;color:#6a6774">${S.plusAdd?'15% off, up to '+money(30)+' · '+money(19)+'/month':'Members save 15% on every visit'}</span></span>${ico.chev}</button></div>` : ''}
+      ${T.odf !== 'off' ? `<div class="lgsep" style="padding:16px 20px 10px">${T.odf === 'banner' ? (S.odfOn ? `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;padding:9px 11px;border-radius:12px;background:#F7F6FA;font-size:13px"><span style="flex:1">Optional service fee <button data-a="odfInfo" aria-label="About this fee" style="border:none;background:none;padding:0 2px;color:#6a6774">ⓘ</button></span><span class="num">${money(odfAmt())}</span><button data-a="odf" style="height:28px;padding:0 10px;border-radius:14px;border:1px solid #E3E4E6;background:#fff;font-size:12px;font-weight:600">Remove</button></div>` : `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px;color:#9A98A6"><span style="flex:1">Optional service fee removed</span><button data-a="odf" style="height:28px;padding:0 10px;border-radius:14px;border:1px solid #E3E4E6;background:#fff;font-size:12px;font-weight:600;color:#18161D">Add back</button></div>`)
+        : `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px"><span style="flex:1">Optional service fee <button data-a="odfInfo" aria-label="About this fee" style="border:none;background:none;padding:0 2px;color:#6a6774">ⓘ</button></span><span class="num" style="color:${S.odfOn?'#2A2730':'#9A98A6'}">${money(share()*0.02)}</span><button class="sw" role="switch" aria-checked="${S.odfOn}" data-a="odf" aria-label="Optional fee"></button></div>`}
+        ${S.odfInfo ? '<div style="font-size:12px;color:#6a6774;margin-bottom:8px">This optional fee supports the restaurant team. You can remove it.</div>' : ''}</div>` : ''}
+      <div style="padding:18px 20px 0">
+        ${tipsOn ? `<div class="lgrow"><span>Tip amount</span><span class="num">${money(tip())}</span></div>` : ''}
+        ${diff > 0.01 ? `<div class="lgrow" style="margin-top:6px"><span>Fees${(T.plus&&QP())&&S.plusAdd?' · incl. qlub+ '+money(19):''}</span><span class="num">${money(diff + disc())}</span></div>` : ''}
+        ${disc() > 0.01 ? `<div class="lgrow" style="margin-top:6px;color:#0B8F4D"><span>Discounts</span><span class="num">−${money(disc())}</span></div>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:18px;font-weight:600"><span>You pay</span><span class="num">${money(youPay())}</span></div>
+        <div style="font-size:12px;color:#6a6774;margin-top:4px">${tip()>0?'Includes tip, taxes and charges':'Includes taxes and charges'}</div>
+        <div style="font-size:17px;font-weight:600;margin-top:26px">Payment method</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">${methods.map(([k,l]) => `<button class="pm ${S.pm===k?'on':''}" data-a="pm" data-v="${k}"><span class="dot"></span><span style="flex:1">${l}</span>${k==='card'?ico.card:k==='apple'?`<span style="display:flex;align-items:center;gap:1px;height:24px;padding:0 7px;border-radius:5px;background:#000;color:#fff;font-size:12px;font-weight:600">${ico.apple.replace(/15/,'11').replace(/17/,'13')}Pay</span>`:k==='gpay'?'<span style="height:24px;padding:0 7px;border-radius:5px;border:1px solid #DADCE0;font-size:12px;font-weight:600;display:flex;align-items:center;gap:2px"><b style="color:#4285F4">G</b>Pay</span>':ico.gift}</button>`).join('')}</div>
+        ${T.consent ? `<div data-a="consent" style="cursor:pointer;display:flex;align-items:center;gap:10px;margin-top:22px"><span class="chk ${S.consentOn?'on':''}">${S.consentOn?ico.check:''}</span><span style="font-size:13px;color:#4A4857">I consent to marketing communications</span></div>` : ''}
+        <div style="font-size:12px;color:#9A98A6;margin-top:12px">By clicking on pay you agree with qlub’s <span style="color:#18161D">terms of use</span>.</div>
+        <div style="height:1px;background:#E3E4E6;margin:16px 0 14px"></div>
+        <button class="paybtn" data-a="pay" ${youPay()<=0?'disabled style="opacity:.4"':''}>${ctaLabel}</button>
+        <div style="display:flex;justify-content:center;align-items:center;gap:6px;margin-top:16px;font-size:11px;color:#9A98A6">Powered by <img src="media/qlub-logo.svg" alt="qlub" style="height:12px"></div>
+      </div></div></div>`;
+}
+function splitNote(){
+  if (S.split === 'items'){ const n = Object.values(S.selU).filter(Boolean).length; return n + (n===1?' item':' items') + ' selected · incl. service charge'; }
+  if (S.split === 'equally') return 'Split ' + S.people + ' ways · you pay for ' + S.paying;
+  return 'Custom amount';
+}
+
+/* ---------- payment result screens ---------- */
+function processing(){
+  return `<div class="scr" style="background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:'Inter Tight',sans-serif;color:#18161D">
+    ${S.payDone ? `<span style="width:54px;height:54px;border-radius:50%;background:#0E0D12;display:flex;align-items:center;justify-content:center;animation:qpop .38s ease"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div style="font-size:17px;font-weight:600">Done</div>` : `<div style="width:54px;height:54px;border-radius:50%;border:4px solid rgba(20,16,40,.1);border-top-color:var(--lgbtn);animation:qspin .75s linear infinite"></div>
+    <div style="font-size:17px;font-weight:600;animation:qrise .3s ease">Processing your payment</div>`}<div style="font-size:13px;color:#6a6774">${money(S.paid)} · ${pmName()}</div></div>`;
+}
+const pmName = () => ({card:'Visa •••• 4242',apple:'Apple Pay',gpay:'Google Pay',gift:'Gift card'})[S.pm];
+function stateScreen(kind){
+  const K = {
+    failed:{ c:'#E5484D', t:'Your card was declined', b:'No money was taken. Try again or choose another payment method.', p:['Try again','retry'], s:['Change payment method','bill'], rows:[['Method',pmName()],['Reason','Declined by bank'],['Reference',S.ref]] },
+    pending:{ c:'#E8A317', t:'Confirming your payment', b:'This can take up to a minute. Keep this page open.', p:null, s:null, rows:[['Method',pmName()],['Reference',S.ref]] },
+    updated:{ c:'#E8A317', t:'Your bill changed', b:'New items were added while you were paying. You were not charged. Review the new total and pay again.', p:['Review updated bill','reviewUpdated'], s:null, rows:[['Added','Espresso × 2'],['Charged to you',money(0)]] },
+    already:{ c:'#6B6A78', t:'This bill has been settled', b:'Someone at your table paid the full amount first. You were not charged.', p:['Back to menu','home'], s:null, rows:[['Paid by','Guest 2'],['Charged to you',money(0)]] },
+  }[kind];
+  return `<div class="scr" style="background:#fff;padding:calc(var(--top) + 40px) 22px var(--bot);font-family:'Inter Tight',sans-serif;color:#18161D">
+    <div style="width:64px;height:64px;border-radius:50%;background:${K.c};display:flex;align-items:center;justify-content:center;animation:pop .4s">${kind==='pending'?'<div style="width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite"></div>':kind==='failed'?ico.x.replace(/14/g,'26').replace('currentColor','#fff'):'<b style="color:#fff;font-size:28px">!</b>'}</div>
+    <div style="font-size:24px;font-weight:600;margin-top:22px;letter-spacing:-.02em">${K.t}</div><div style="font-size:14.5px;color:#6a6774;margin-top:8px;line-height:1.5">${K.b}</div>
+    <div style="margin-top:22px;border:1px solid #EDEDF0;border-radius:14px">${K.rows.map((r,i) => `<div style="display:flex;justify-content:space-between;padding:13px 14px;font-size:14px;${i?'border-top:1px solid #F0F0F2':''}"><span style="color:#6a6774">${r[0]}</span><span class="num">${esc(r[1])}</span></div>`).join('')}</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:26px">${K.p?`<button class="paybtn" data-a="${K.p[1]}">${K.p[0]}</button>`:''}${K.s?`<button class="ob" style="flex:none;height:50px;border-radius:25px" data-a="${K.s[1]}">${K.s[0]}</button>`:''}</div></div>`;
+}
+function successScreen(){
+  const left = Math.max(0, +(due() - share()).toFixed(2));
+  const now = new Date(), when = now.toLocaleDateString('en-GB',{day:'numeric',month:'short'}) + ', ' + now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const stars = [1,2,3,4,5].map(n => `<button data-a="rate" data-v="${n}" aria-label="${n} star${n>1?'s':''}" style="border:none;background:none;padding:2px"><svg width="34" height="34" viewBox="0 0 24 24" fill="${n<=S.rating?'#F4A91E':'none'}" stroke="${n<=S.rating?'#F4A91E':'#C9C8CF'}" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>`).join('');
+  const E = once('succ-in'), R = (d) => E ? `animation:qrise .45s ease ${d}s both;` : '';
+  return `<div class="scr ns lg" style="padding-bottom:var(--bot)">
+    <div style="background:${T.billStyle==='brand'?'var(--brand)':'#0E9F57'};color:#fff;padding:calc(var(--top) + 18px) 22px 28px;text-align:center">
+      <div style="position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;${E?'animation:qpop .5s cubic-bezier(.16,1,.3,1)':''}">${E?'<span style="position:absolute;inset:-8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);animation:qring 1.4s ease-out 3"></span>':''}${ico.check.replace(/13/g,'28')}</div>
+      <div style="${R(.1)}"><div style="font-size:15px;margin-top:14px;opacity:.9">Payment successful</div>
+      <div class="num" style="font-size:34px;font-weight:700;margin-top:4px;letter-spacing:-.02em">${money(S.paid)}</div>
+      <div style="font-size:13px;opacity:.85;margin-top:6px">Thank you for dining at ${esc(LEAD.name)}</div></div></div>
+    <div style="padding:18px 20px 0">
+      ${left > 0.01 && S.split !== 'full' ? `<div style="padding:14px;border-radius:14px;background:rgba(224,155,27,.1);border:1px solid rgba(224,155,27,.3);font-size:13.5px;color:#7A4E06;margin-bottom:14px"><b>${money(left)}</b> is still left on the table · others can pay their share by scanning the QR</div>` : ''}
+      <div style="border:1px solid #EDEDF0;border-radius:14px;${R(.18)}">${[['Restaurant',LEAD.name],['Table',LEAD.table],['Date',when],['Paid with',pmName()],['Reference',S.ref]].map((r,i) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:12px 14px;font-size:13.5px;${i?'border-top:1px solid #F0F0F2':''}"><span style="color:#6a6774">${r[0]}</span><span class="num" style="text-align:right">${esc(r[1])}</span></div>`).join('')}</div>
+      ${T.receipt ? `<div style="${R(.26)}"><div style="font-size:15px;font-weight:600;margin-top:22px">Get your receipt</div><div style="display:flex;gap:8px;margin-top:10px">${[['Email','email'],['WhatsApp','wa'],['PDF','pdf']].map(r => `<button class="ob" data-a="receipt" data-v="${r[1]}" style="height:44px;font-size:14px">${r[0]}</button>`).join('')}</div></div>` : ''}
+      ${T.rating ? `<div style="margin-top:24px;padding:18px 14px;border-radius:16px;background:#F7F6FA;text-align:center;${R(.34)}"><div style="font-size:16px;font-weight:600">How was your experience?</div><div style="display:flex;justify-content:center;gap:4px;margin-top:10px">${stars}</div>
+        ${S.rating >= 4 && T.google ? `<div style="${once('gask')?'animation:qrise .35s ease both;':''}margin-top:12px;font-size:13.5px;color:#4A4857">Glad you enjoyed it! Would you share it on Google?</div><button data-a="google" class="paybtn" style="margin-top:12px;height:48px;font-size:15px;background:#fff;color:#18161D;border:1px solid #E3E4E6"><b style="color:#4285F4">G</b>&nbsp;Review us on Google</button>` : ''}
+        ${S.rating && S.rating <= 3 ? (S.fbSent ? '<div style="margin-top:12px;font-size:13.5px;color:#0B8F4D">Thanks, the team will read this.</div>' : `<textarea id="fbIn" placeholder="Tell the team what we can do better" style="margin-top:12px;width:100%;height:84px;border:1px solid #E3E4E6;border-radius:12px;padding:10px 12px;font-size:16px;resize:none;outline:none"></textarea><button data-a="sendFb" class="paybtn" style="margin-top:10px;height:46px;font-size:15px">Send feedback</button>`) : ''}</div>` : ''}
+      ${(T.plus&&QP()) && (T.plusAfter&&QP()) && !S.plusAdd ? `<button data-a="plus" style="margin-top:16px;width:100%;display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;border:none;background:linear-gradient(150deg,#3D0F78,#1B0538);color:#fff;text-align:left"><img src="media/qlub-plus-white.png" alt="qlub+" style="height:16px;flex:none"><span style="flex:1"><b style="display:block;font-size:14.5px">Save 15% next time</b><span style="font-size:12px;opacity:.75">Tonight that would have been ${money(Math.min(S.paid*.15,30))}</span></span><span style="height:32px;padding:0 12px;border-radius:16px;background:#FFC95C;color:#2E0A4E;font-size:12.5px;font-weight:700;display:flex;align-items:center">Join</span></button>` : ''}
+      <button data-a="restart" style="margin-top:22px;width:100%;height:46px;border:none;background:none;font-size:14px;font-weight:600;color:#6a6774">Back to ${esc(LEAD.name)}</button>
+    </div></div>`;
+}
+
+/* ---------- sheets ---------- */
+function sheet(){
+  if (!S.sheet) return '';
+  let title = '', body = '';
+  if (S.sheet === 'split'){
+    if (!S.sub){
+      title = 'Split the bill';
+      const opt = (k,t,s,svg) => (T.splitModes==='all' || T.splitModes.split(',').includes(k)) ? `<button class="opt" data-a="splitMode" data-v="${k}"><span class="ic">${svg}</span><span style="flex:1"><b style="display:block;font-size:15px;font-weight:600">${t}</b><span style="font-size:12.5px;color:#6a6774">${s}</span></span>${ico.chev}</button>` : '';
+      body = opt('items','Pay for your items','Select the items you had','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18161D" stroke-width="1.9" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>')
+        + opt('equally','Divide the bill equally','Split the total between guests','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18161D" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>')
+        + opt('custom','Pay a custom amount','Enter the amount you want to pay','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#18161D" stroke-width="1.9" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>')
+        + (S.split !== 'full' ? `<button data-a="removeSplit" style="margin-top:16px;width:100%;height:46px;border:none;background:none;color:#D92D20;font-weight:600">Remove split</button>` : '');
+    } else if (S.sub === 'items'){
+      title = 'Pay for your items';
+      const us = units();
+      body = `<div style="font-size:12.5px;color:#6a6774;margin-bottom:6px">Prices include ${+(rate()*100).toFixed(1)}% service charge</div>` + us.map(u => `<button data-a="selU" data-v="${u.key}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:none;border-bottom:1px solid #F0F0F2;background:none;text-align:left;padding:0"><span class="chk ${S.selU[u.key]?'on':''}">${S.selU[u.key]?ico.check:''}</span><span style="flex:1;font-size:14.5px">${esc(u.name)}</span><span class="num" style="font-size:14px;color:#6a6774">${money(u.price*(1+rate()))}</span></button>`).join('')
+        + `<div style="display:flex;justify-content:space-between;font-size:16px;font-weight:600;margin:16px 0 12px"><span>Your share</span><span class="num">${money(share('items'))}</span></div><button class="paybtn" data-a="splitConfirm" ${share('items')<=0?'disabled style="opacity:.4"':''}>Confirm</button>`;
+    } else if (S.sub === 'equally'){
+      title = 'Divide the bill equally';
+      const stp = (k,lab) => `<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #F0F0F2"><span style="font-size:15px">${lab}</span><div class="stp"><button data-a="stp" data-v="${k}:-1" aria-label="Less">−</button><b class="num" style="min-width:20px;text-align:center;font-size:17px">${S[k]}</b><button data-a="stp" data-v="${k}:1" aria-label="More">+</button></div></div>`;
+      body = `<div style="display:flex;justify-content:center;padding:6px 0 10px"><svg width="150" height="150" viewBox="0 0 120 120">${Array.from({length:S.people},(_,i)=>{const a0=i/S.people*2*Math.PI-Math.PI/2,a1=(i+1)/S.people*2*Math.PI-Math.PI/2,r=52,c=60,l=(a1-a0)>Math.PI?1:0;return `<path d="M${c} ${c} L${c+r*Math.cos(a0)} ${c+r*Math.sin(a0)} A${r} ${r} 0 ${l} 1 ${c+r*Math.cos(a1)} ${c+r*Math.sin(a1)}Z" fill="${i<S.paying?'var(--lgbtn)':'#EEEDF1'}" stroke="#fff" stroke-width="2"/>`}).join('')}</svg></div>`
+        + stp('people','Total people at the table') + stp('paying','You are paying for')
+        + `<div style="display:flex;justify-content:space-between;font-size:16px;font-weight:600;margin:16px 0 12px"><span>Your share</span><span class="num">${money(share('equally'))}</span></div><button class="paybtn" data-a="splitConfirm">Confirm</button>`;
+    } else {
+      title = 'Pay a custom amount';
+      body = `<div style="font-size:13px;color:#6a6774;margin-bottom:10px">Up to ${money(due())}</div><div style="display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;border:1.5px solid var(--lgbtn);border-radius:14px"><span style="color:#6a6774">${esc((LEAD.currency||{}).symbol||'AED')}</span><input id="customIn" value="${esc(S.custom)}" inputmode="decimal" placeholder="0.00" style="flex:1;border:none;outline:none;font-size:20px;font-weight:600;background:transparent"></div>
+        <button class="paybtn" data-a="customConfirm" style="margin-top:16px">Confirm</button>`;
+    }
+  } else if (S.sheet === 'vouchers'){
+    title = 'Vouchers & offers';
+    body = `<button class="opt" data-a="voucher" style="${S.voucher?'border:1.5px solid var(--lgbtn);background:#FAFAFB':''}"><span class="ic">${ico.tag}</span><span style="flex:1"><b style="display:block;font-size:14.5px">${money(10)} welcome voucher</b><span style="font-size:12.5px;color:#6a6774">Thanks for using qlub · expires in 30 days</span></span><span class="chk ${S.voucher?'on':''}">${S.voucher?ico.check:''}</span></button>
+      <div class="opt" style="background:${MK().grad};color:#fff;border:none"><span class="ic" style="background:rgba(255,255,255,.15);color:#fff;font-weight:700;font-size:11px">VISA</span><span style="flex:1"><b style="display:block;font-size:14.5px">${esc(MK().bank)} · ${MK().off}</b><span style="font-size:12.5px;opacity:.8">${MK().sub}</span></span></div>
+      <div class="sample" style="margin-top:10px">Sample offers</div>`;
+  } else if (S.sheet === 'plus'){
+    title = 'qlub+';
+    body = `<div style="padding:18px;border-radius:16px;background:linear-gradient(150deg,#3D0F78,#1B0538);color:#fff"><img src="media/qlub-plus-white.png" alt="qlub+" style="height:18px"><div style="font-size:20px;font-weight:600;margin-top:12px">15% off every qlub bill</div><div style="font-size:13px;opacity:.75;margin-top:4px">Up to ${money(30)} per visit · ${money(19)}/month · cancel any time</div><div style="margin-top:14px;font-size:14px">Tonight you save <b class="num">${money(Math.min(share()*.15,30))}</b></div></div>
+      <button class="paybtn" data-a="plusToggle" style="margin-top:16px">${S.plusAdd?'Remove qlub+':'Add qlub+ and save'}</button>`;
+  } else if (S.sheet === 'login' || S.sheet === 'account'){
+    title = S.signed ? 'Account' : 'Log in';
+    body = S.signed ? `<div style="display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #EDEDF0;border-radius:14px"><span style="width:48px;height:48px;border-radius:50%;background:#EEF0E2;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px">M</span><span style="flex:1"><b style="display:block">Mino</b><span style="font-size:13px;color:#6a6774">${MK().dial} ${esc(S.phoneNo||MK().demo)} · Verified</span></span></div><button data-a="logout" style="margin-top:14px;width:100%;height:46px;border:none;border-radius:14px;background:#F6E5E6;color:#D0101E;font-weight:600">Log out</button>`
+      : S.otp === 'code' ? `<div style="font-size:14px;color:#6a6774">Enter the 6-digit code sent to ${MK().dial} ${esc(S.phoneNo||MK().demo)}</div><input id="otpIn" inputmode="numeric" maxlength="6" placeholder="••••••" class="field" style="margin-top:14px;letter-spacing:.5em;text-align:center;font-size:22px"><button class="paybtn" data-a="verify" style="margin-top:14px">Verify</button><div class="sample">Any 6 digits work in this prototype</div>`
+      : `<div style="font-size:14px;color:#6a6774">Save your receipts, vouchers and cards.</div><div style="display:flex;gap:8px;margin-top:14px"><span class="field" style="flex:none;width:auto;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap">${MK().flag} ${MK().dial}</span><input id="phIn" class="field" inputmode="tel" placeholder="${MK().ph}" value="${esc(S.phoneNo)}"></div><button class="paybtn" data-a="sendCode" style="margin-top:14px">Send code</button>`;
+  } else if (S.sheet === 'lang'){
+    title = 'Language';
+    body = ['EN','AR','FR','RU'].map(l => `<button class="opt" data-a="setLang" data-v="${l}" style="${S.lang===l?'border:1.5px solid #18161D':''}"><span style="flex:1;font-size:15px">${({EN:'English',AR:'العربية',FR:'Français',RU:'Русский'})[l]}</span>${S.lang===l?'<b>✓</b>':''}</button>`).join('') + '<div class="sample" style="margin-top:8px">Labels stay in English in this prototype</div>';
+  }
+  const an = qa('sheet-'+S.sheet+(S.sub||''),'qa');
+  return `<div class="scrim ${an}" data-a="closeSheet"></div><div class="sheet ${an}" role="dialog" aria-label="${esc(title)}"><div class="hd">${S.sub?`<button class="x" data-a="subBack" aria-label="Back">${ico.back}</button>`:''}<h3>${title}</h3><button class="x" data-a="closeSheet" aria-label="Close">${ico.x}</button></div><div class="bd ns">${body}</div></div>`;
+}
+
+/* ================= render ================= */
+function applyTheme(){
+  const r = document.documentElement.style;
+  r.setProperty('--brand', T.brand); r.setProperty('--on-brand', T.onBrand); r.setProperty('--bg', T.bg); r.setProperty('--ink', T.ink); r.setProperty('--band', T.band);
+  r.setProperty('--font', `'${T.font}'`); r.setProperty('--logo-font', `'${T.logoFont}'`);
+  r.setProperty('--lgbtn', T.billStyle === 'brand' ? T.brand : '#18161D'); r.setProperty('--lgbtn-on', T.billStyle === 'brand' ? T.onBrand : '#fff');
+}
+const LOCK = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4" stroke="#6B6A78" stroke-width="1.9"/><path d="M8.4 10.5V8a3.6 3.6 0 017.2 0v2.5" stroke="#6B6A78" stroke-width="1.9"/></svg>';
+const SB_ICONS = '<span style="display:flex;align-items:center;gap:6px"><svg width="17" height="11" viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".7"/><rect x="4.6" y="4.8" width="3" height="6.2" rx=".7"/><rect x="9.2" y="2.4" width="3" height="8.6" rx=".7"/><rect x="13.8" y="0" width="3" height="11" rx=".7"/></svg><svg width="15" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.9C10.1 2.9 12 3.7 13.4 5.1L14.4 4C12.7 2.4 10.5 1.3 8 1.3 5.5 1.3 3.3 2.4 1.6 4l1 1.1C4 3.7 5.9 2.9 8 2.9Z"/><path d="M8 6.2C9.2 6.2 10.3 6.7 11.1 7.5L8 10.8 4.9 7.5C5.7 6.7 6.8 6.2 8 6.2Z"/></svg><svg width="24" height="11" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".7" width="21" height="10.6" rx="3" stroke="currentColor" stroke-opacity=".38"/><rect x="2" y="2.2" width="17.5" height="7.6" rx="1.8" fill="currentColor"/></svg></span>';
+function chromeBar(){
+  const ph = $('#phone'), mode = T.chrome || 'ios', framed = T.frame !== false || innerWidth > 820;
+  ph.classList.toggle('and', mode === 'android'); ph.classList.toggle('nobar', mode === 'none'); ph.classList.toggle('nosb', !framed);
+  const dark = !S.menuOpen && !S.sheet && ['splash','landing','bill','success','paidFlash'].includes(S.screen);
+  const host = 'pay.qlub.io';
+  const sc = document.querySelector('#app .scr'), solid = !S.menuOpen && sc && sc.scrollTop > 24 && S.screen !== 'landing';
+  let h = framed ? `<div class="sbar${solid?' solid':''}" style="color:${dark?'#fff':'#18161D'}"><span class="num">9:41</span>${SB_ICONS}</div>` : '';
+  if (mode === 'ios') h += `<div class="ios-bar"><span class="url">${LOCK}<span>${host}</span></span><span style="display:flex;justify-content:space-between;padding:0 6px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="#B4B2BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#DCDAE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5M5 14v5.5h14V14" stroke="#6B6A78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 5h8v8H5zM11 11h8v8h-8z" stroke="#6B6A78" stroke-width="1.8" stroke-linejoin="round"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="2.4" stroke="#6B6A78" stroke-width="1.8"/><path d="M8 10h8" stroke="#6B6A78" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>`;
+  if (mode === 'android') h += `<div class="and-bar"><span class="url" style="flex:1;justify-content:flex-start;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,16,40,.1);height:34px;border-radius:17px">${LOCK}<span>${host}</span></span><span style="display:flex;gap:3px">${'<span style="width:3.5px;height:3.5px;border-radius:50%;background:#8B8996"></span>'.repeat(3)}</span></div>`;
+  if (framed) h += `<div class="home" style="${mode==='ios'?'':'background:'+(dark&&mode==='none'?'#fff':'#18161D')}"></div>`;
+  $('#chrome').innerHTML = h;
+}
+let toastT;
+function toast(m){ S.toast = m; S.toastN = (S.toastN||0)+1; clearTimeout(toastT); toastT = setTimeout(() => { S.toast = null; render(); }, 2200); render(); }
+function render(){
+  applyTheme(); chromeBar(); syncProducts(); $('#menuBack').style.display = S.menuOpen ? 'flex' : 'none';
+  if (S.menuOpen && document.querySelector('#app iframe')){ let L = document.querySelector('#layer'); if (!L){ L = document.createElement('div'); L.id='layer'; $('#app').appendChild(L); } L.innerHTML = sheet() + (S.toast ? `<div class="toast ${qa('toast-'+S.toast+S.toastN,'qa')}">${esc(S.toast)}</div>` : ''); return; }
+  const prev = document.querySelector('#app .scr'), keep = prev && prev.dataset.s === S.screen ? prev.scrollTop : 0;
+  NOW = new Set();
+  const sc = { splash, landing, bill:billScreen, processing, paidFlash, success:successScreen }[S.screen];
+  if (!S.menuOpen || !document.querySelector('#app iframe')) $('#app').innerHTML = (sc ? sc() : stateScreen(S.screen)) + menuOverlay() + sheet() + (S.toast ? `<div class="toast ${qa('toast-'+S.toast+S.toastN,'qa')}">${esc(S.toast)}</div>` : '');
+  const now = document.querySelector('#app .scr'); if (now){ now.dataset.s = S.screen; now.scrollTop = keep; }
+  if (now && !['splash','paidFlash'].includes(S.screen) && once('enter-'+S.screen)) now.classList.add(S.screen==='landing'?'qa-land':'qa-fade');
+  SEEN = NOW; bindLanding();
+  const v = $('#hv'); if (v){ v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+}
+function bindLanding(){
+  const o = document.getElementById('offers'), d = document.getElementById('odots');
+  if (o && d && !o._b){ o._b = 1; o.addEventListener('scroll', () => { const c = o.children[0]; if (!c) return; const w = c.offsetWidth + 12, i = Math.min(d.children.length-1, Math.round(o.scrollLeft / w)); [...d.children].forEach((e,k) => { e.style.width = (k===i?18:6)+'px'; e.style.background = k===i?'#18161D':'rgba(20,16,40,.2)'; }); }, { passive:true }); }
+  const tp = document.getElementById('tPhone');
+  if (tp && !tp._b){ tp._b = 1; tp.addEventListener('input', () => { S.tPhone = tp.value; const ok = phoneOk(), g = document.getElementById('tGo'); document.getElementById('tField').style.boxShadow = 'inset 0 0 0 1.5px ' + (ok?'rgba(123,240,60,.45)':'rgba(255,255,255,.12)'); g.style.background = ok?'#7BF03C':'rgba(255,255,255,.1)'; g.style.color = ok?'#08140A':'rgba(233,247,224,.45)'; document.getElementById('tGoL').textContent = ok?'Count me in · view bill':'Enter your number'; }); }
+}
+function go(screen, extra){ Object.assign(S, extra||{}, { screen }); render(); syncJump(); const el = document.querySelector('#app .scr'); if (el) el.scrollTop = 0; }
+
+/* ================= actions ================= */
+const A = {
+  lang:() => { S.sheet='lang'; render(); }, setLang:v => { S.lang=v; S.sheet=null; render(); },
+  payBill:() => go('bill', { menuOpen:false }), home:() => go('landing'), cats:() => A.openMenu(), openMenu:() => { S.menuOpen=true; render(); }, closeMenu:() => { S.menuOpen=false; render(); }, roll:() => A.teaser(), teaser:() => { S.teaser=true; render(); }, closeTeaser:() => { S.teaser=false; render(); }, enroll:() => { if (!phoneOk()) return; S.teaser=false; S.rollIn=true; go('bill', { menuOpen:false }); },
+  split:() => { S.sheet='split'; S.sub=null; render(); }, splitMode:v => { S.sub=v; if (v==='items') S.selU = S.split==='items'?S.selU:{}; render(); }, subBack:() => { S.sub=null; render(); },
+  selU:v => { S.selU[v]=!S.selU[v]; render(); }, stp:v => { const [k,d]=v.split(':'); S[k]=Math.max(1,Math.min(k==='people'?20:S.people,S[k]+(+d))); if (S.paying>S.people) S.paying=S.people; render(); },
+  splitConfirm:() => { S.split=S.sub; S.sheet=null; S.sub=null; S.promoOk=false; render(); },
+  customConfirm:() => { const v=parseFloat(($('#customIn')||{}).value); if (isNaN(v)||v<=0) return toast('Enter an amount'); S.custom=String(Math.min(v,due())); S.split='custom'; S.sheet=null; S.sub=null; S.promoOk=false; render(); },
+  removeSplit:() => { S.split='full'; S.selU={}; S.sheet=null; render(); }, payFully:() => { S.split='full'; S.selU={}; render(); },
+  tip:v => { S.tipMode='pct'; S.tipPct=+v; S.tipOpen=false; render(); }, tipClear:() => { S.tipMode='pct'; S.tipPct=0; render(); },
+  tipOpen:() => { S.tipOpen=true; render(); const i=$('#tipIn'); if (i) i.focus(); }, tipDone:() => { const v=($('#tipIn')||{}).value||''; S.tipCustom=v; S.tipMode=parseFloat(v)>0?'custom':'pct'; if (S.tipMode==='pct') S.tipPct=0; S.tipOpen=false; render(); },
+  promoToggle:() => { S.promoOpen=!S.promoOpen; render(); },
+  promoApply:() => { if (S.promoOk){ S.promoOk=false; S.promoText=''; return render(); } const v=(($('#promoIn')||{}).value||'').trim(); S.promoText=v; S.promoOk=v.toUpperCase()==='WELCOME10'; S.promoErr=!S.promoOk; render(); },
+  vouchers:() => { S.sheet='vouchers'; render(); }, voucher:() => { S.voucher=!S.voucher; render(); },
+  plus:() => { S.sheet='plus'; render(); }, plusToggle:() => { S.plusAdd=!S.plusAdd; S.sheet=null; render(); if (S.screen==='success' && S.plusAdd) toast('Welcome to qlub+'); },
+  odf:() => { S.odfOn=!S.odfOn; render(); }, odfInfo:() => { S.odfInfo=!S.odfInfo; render(); },
+  pm:v => { S.pm=v; render(); }, consent:() => { S.consentOn=!S.consentOn; render(); },
+  login:() => { S.sheet='login'; S.otp=''; render(); }, account:() => { S.sheet='account'; render(); },
+  sendCode:() => { S.phoneNo=(($('#phIn')||{}).value||'').trim(); S.otp='code'; render(); },
+  verify:() => { if (((($('#otpIn')||{}).value)||'').replace(/\D/g,'').length<6) return toast('Enter the 6-digit code'); S.signed=true; S.sheet=null; S.otp=''; render(); toast('You’re logged in'); },
+  logout:() => { S.signed=false; S.sheet=null; render(); },
+  closeSheet:() => { S.sheet=null; S.sub=null; render(); },
+  pay:() => {
+    S.paid = youPay(); S.ref = 'QLB-' + Math.random().toString(36).slice(2,6).toUpperCase() + '-' + (10+Math.floor(Math.random()*89));
+    S.payDone=false; go('processing'); clearTimeout(window._pt1); clearTimeout(window._pt2); clearTimeout(window._pt3);
+    const o = T.outcome;
+    if (o==='success'){
+      window._pt1 = setTimeout(() => { if (S.screen!=='processing') return; S.payDone=true; render(); }, 1500);
+      window._pt2 = setTimeout(() => { if (S.screen==='processing') go('paidFlash'); }, 2250);
+      window._pt3 = setTimeout(() => { if (S.screen==='paidFlash') go('success'); }, 4050);
+    } else window._pt1 = setTimeout(() => {
+      if (o==='pending'){ go('pending'); setTimeout(() => { if (S.screen==='pending'){ go('paidFlash'); setTimeout(() => { if (S.screen==='paidFlash') go('success'); }, 1800); } }, 2600); }
+      else go(o);
+    }, 1500);
+  },
+  retry:() => { S.payDone=false; go('processing'); setTimeout(() => { if (S.screen!=='processing') return; S.payDone=true; render(); }, 1500); setTimeout(() => { if (S.screen==='processing') go('paidFlash'); }, 2250); setTimeout(() => { if (S.screen==='paidFlash') go('success'); }, 4050); }, bill:() => go('bill'),
+  reviewUpdated:() => { S.extra=true; S.split='full'; go('bill'); },
+  rate:v => { S.rating=+v; render(); }, google:() => toast('Opens the venue’s Google review page'), sendFb:() => { S.fbSent=true; render(); },
+  receipt:v => toast(v==='pdf'?'Receipt PDF ready':'Receipt sent'),
+  restart:() => { const keep={ placed:[] }; S = Object.assign(fresh(), keep); go('landing'); },
+};
+$('#app').addEventListener('click', e => {
+  const t = e.target.closest('[data-a]'); if (!t || t.disabled) return;
+  const f = A[t.dataset.a]; if (f){ e.stopPropagation(); f(t.dataset.v); }
+});
+$('#app').addEventListener('keydown', e => { if (e.key==='Enter'){ if (e.target.id==='tipIn') A.tipDone(); if (e.target.id==='promoIn') A.promoApply(); if (e.target.id==='customIn') A.customConfirm(); } });
+
+/* ================= tweaks panel ================= */
+const sw = (k,l) => `<div class="row"><span>${l}</span><button class="sw" role="switch" aria-checked="${!!T[k]}" data-p="t" data-k="${k}" aria-label="${l}"></button></div>`;
+const seg = (k,opts,l) => `${l?`<div class="row" style="min-height:26px"><span>${l}</span></div>`:''}<div class="seg">${opts.map(([v,lab]) => `<button aria-pressed="${String(T[k])===String(v)}" data-p="s" data-k="${k}" data-v="${v}">${lab}</button>`).join('')}</div>`;
+const txt = (k,l,type) => `<label class="fld">${l}<input ${type?`type="${type}"`:''} value="${esc(T[k])}" data-p="i" data-k="${k}"></label>`;
+const fonts = ['Montserrat','Inter Tight','DM Sans','Playfair Display','Cormorant Garamond','Lora'];
+function panel(){
+  $('#pbody').innerHTML = `
+  <div class="seg" style="margin-top:12px">${[['splash','Splash'],['landing','Landing'],['menu','Menu'],['bill','Bill'],['success','Confirmation']].map(([v,l]) => `<button data-p="jump" data-v="${v}" aria-pressed="${S.screen===v}">${l}</button>`).join('')}</div>
+  <details class="grp" open><summary>Restaurant / lead</summary>
+    <label class="fld">Lead<select data-p="lead">${LEADS.map(l => `<option value="${esc(l.id)}" ${l.id===LEAD.id?'selected':''}>${esc(l.name)}</option>`).join('')}${LEAD.custom?`<option selected value="__custom">${esc(LEAD.name)} (pasted)</option>`:''}</select></label>
+    <div class="note">Content only: name, photos, dishes, prices, currency, bill, Google rating and reviews. Colours and layout stay the same.</div>
+    <div class="two"><button class="pbtn" data-p="copyLink">Copy lead link</button><button class="pbtn" data-p="copyJson">Copy lead JSON</button></div>
+    <details style="margin-top:8px"><summary class="note" style="cursor:pointer">Paste a lead profile (JSON)</summary><textarea id="leadIn" style="width:100%;height:110px;margin-top:6px;border:1px solid #DDDCE3;border-radius:9px;padding:8px;font:12px ui-monospace,monospace" placeholder='{"name":"…","currency":{"symbol":"£"},"dishes":[…],"bill":[…]}'></textarea><button class="pbtn dark" data-p="applyJson" style="width:100%;margin-top:6px">Apply pasted lead</button></details>
+    ${LEAD.sources?`<div class="note" style="margin-top:8px">Sources: ${LEAD.sources.map(esc).join(' · ')}</div>`:''}
+  </details>
+  ${sw('frame','Phone frame')}${seg('chrome',[['ios','iOS · Safari'],['android','Android · Chrome'],['none','No browser bar']],'Mobile browser')}
+  <details class="grp" open><summary>Brand</summary>
+    ${seg('preset',[['lpm','La Petite Maison'],['neutral','qlub neutral']])}
+    <div class="two">${txt('brand','Brand colour','color')}${txt('bg','Page colour','color')}</div>
+    <div class="two">${txt('ink','Text colour','color')}${txt('band','Dark accent','color')}</div>
+    <div class="two"><label class="fld">Font<select data-p="i" data-k="font">${fonts.map(f => `<option ${T.font===f?'selected':''}>${f}</option>`).join('')}</select></label><label class="fld">Logo font<select data-p="i" data-k="logoFont">${fonts.map(f => `<option ${T.logoFont===f?'selected':''}>${f}</option>`).join('')}</select></label></div>
+    <div class="two"><label class="fld">Logo image<input type="file" accept="image/*" data-p="f" data-k="logo"></label><label class="fld">Hero image<input type="file" accept="image/*" data-p="f" data-k="heroImg"></label></div>
+    ${(T.logo||T.heroImg)?`<button class="pbtn" data-p="clearImgs" style="width:100%;margin-top:4px">Remove uploaded images</button>`:''}
+    ${seg('billStyle',[['qlub','qlub standard'],['brand','Restaurant colours']],'Bill page styling')}
+    <div class="note">Live: qlub black buttons on the landing and bill. Restaurant colours shows the branded variant. Hero image replaces the landing photo.</div>
+  </details>
+  <details class="grp" open><summary>Landing (simplified)</summary>${sw('payAt','Pay at Table')}${sw('menu','Menu (Next Gen)')}${sw('orderPay','Order & Pay (Next Gen)')}
+    ${seg('btnOrder',[['menu','Menu button first'],['pay','Pay button first']],'Button order')}
+    <div class="row" style="min-height:26px"><span>Promo cards</span></div>${sw('cRoll','The roll (dice game)')}${sw('cCash','qlub+ 1% cashback')}${sw('cBogo','BOGO free main')}${sw('cClub','Restaurant club')}</details>
+  <details class="grp"><summary>Bill & split</summary>${sw('service','Service charge 12.5%')}${sw('split','Split bill')}
+    ${seg('splitModes',[['all','All 3 split modes'],['items','Items only'],['equally,custom','Equal + custom']],'Split options')}
+    ${seg('tableState',[['fresh','Nobody paid yet'],['partial','Guest 2 paid part']],'Table state')}</details>
+  <details class="grp"><summary>Tips</summary>${sw('tips','Tips')}${seg('tipSet',[['5-10-15','5 · 10 · 15%'],['10-12.5-15','10 · 12.5 · 15%'],['10-15-20','10 · 15 · 20%']],'Tip options')}
+    ${seg('tipDefault',[[-1,'No default'],[0,'1st'],[1,'2nd'],[2,'3rd']],'Default tip')}${seg('popular',[[-1,'None'],[0,'1st'],[1,'2nd'],[2,'3rd']],'“Most Popular” badge')}${sw('customTip','Custom tip')}${sw('tipShare','Tip sharing note')}</details>
+  <details class="grp" open><summary>Offers & fees</summary>${sw('qlubPlusAll','qlub+ anywhere (banners, cards, offers)')}<div class="note">Off removes every qlub+ mention: landing cashback and BOGO cards, bill banner, “Save 15% next time”, and qlub+ inside the Next Gen menu.</div>${sw('promo','Promo code')}<div class="note">Try WELCOME10 on the bill.</div>${sw('vouchers','Vouchers & offers')}${sw('plus','qlub+ on the bill')}
+    ${seg('odf',[['off','No diner fee'],['banner','Fee · banner'],['switch','Fee · switch']],'Optional diner fee (2%)')}</details>
+  <details class="grp"><summary>Payment</summary>${sw('wallets','Apple Pay & Google Pay')}${sw('gift','Gift card')}${sw('consent','Marketing consent')}
+    ${seg('outcome',[['success','Success'],['failed','Declined'],['pending','Pending'],['updated','Bill updated'],['already','Already paid']],'Payment outcome')}</details>
+  <details class="grp"><summary>After payment</summary>${sw('receipt','Receipt options')}${sw('rating','Rating')}${sw('google','Google review ask (4–5★)')}${sw('plusAfter','qlub+ offer')}</details>
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="pbtn" data-p="restartFlow" style="flex:1">Restart flow</button><button class="pbtn dark" data-p="reset" style="flex:1">Reset tweaks</button></div>
+  <div class="note" style="margin-top:10px">Landing and legacy bill rebuilt from PAT V1 Platform; the menu is PAT V1’s Next Gen menu, copied as is. Bill items and venue details are sample content. Tweaks are remembered in this browser.</div>`;
+}
+async function loadLead(id, keepScreen){
+  if (!id || id === 'la-petite-maison'){ LEAD = DEFAULT_LEAD; }
+  else { try { const r = await fetch('leads/' + encodeURIComponent(id) + '.json', { cache:'no-store' }); if (!r.ok) throw 0; LEAD = await r.json(); } catch(e){ LEAD = DEFAULT_LEAD; toast('Couldn’t load that lead'); } }
+  applyLead(keepScreen);
+}
+function applyLead(keepScreen){
+  try { localStorage.setItem('qlubLead.v1', JSON.stringify(LEAD)); } catch(e){}
+  try { if (!DEMO && location.hash !== '#lead-' + LEAD.id && !LEAD.custom) history.replaceState(null, '', location.pathname + '#lead-' + LEAD.id); } catch(e){}
+  const keep = keepScreen ? S.screen : 'splash'; S = Object.assign(fresh(), { screen:keep }); if (keep==='splash') showSplash(); document.title = LEAD.name + ' · qlub';
+  render(); panel();
+}
+async function initLeads(){
+  try { const r = await fetch('leads/index.json', { cache:'no-store' }); if (r.ok) LEADS = await r.json(); } catch(e){}
+  if (DEMO) return loadLead(DEMO.lead, false);
+  const m = (location.hash || '').match(/^#lead-([a-z0-9-]+)$/);
+  await loadLead(m ? m[1] : 'la-petite-maison', false);
+}
+addEventListener('hashchange', () => { if (DEMO) return; const m = (location.hash || '').match(/^#lead-([a-z0-9-]+)$/); if (m && m[1] !== LEAD.id) loadLead(m[1]); });
+function setT(k,v){
+  if (k==='preset'){ Object.assign(T, BRANDS[v], { preset:v }); }
+  else if (['tipDefault','popular'].includes(k)) T[k] = +v;
+  else T[k] = v;
+  if (k==='tipSet'||k==='tipDefault'){ S.tipPct=null; S.tipMode='pct'; }
+  if (k==='tableState') S.paidOthers=null;
+  if (k==='qlubPlusAll' && !v){ S.plusAdd=false; if (S.sheet==='plus') S.sheet=null; }
+  if (k==='payAt' && !v && S.screen==='bill') S.screen='landing';
+  save(); render(); panel(); fit();
+}
+$('#panel').addEventListener('click', e => {
+  const b = e.target.closest('[data-p]'); if (!b) return; const p = b.dataset.p;
+  if (p==='t') setT(b.dataset.k, !T[b.dataset.k]);
+  else if (p==='s') setT(b.dataset.k, b.dataset.v);
+  else if (p==='jump'){ const v=b.dataset.v; if (v==='menu'){ S.menuOpen=true; go('landing'); panel(); return; } S.menuOpen=false; if (v==='splash'){ showSplash(); render(); syncJump(); panel(); return; } if (v==='success'){ S.paid = S.paid || youPay(); S.ref = S.ref || 'QLB-82K4-19'; } go(v); panel(); }
+  else if (p==='reset'){ T = Object.assign({}, DEF); save(); render(); panel(); }
+  else if (p==='restartFlow'){ S = fresh(); showSplash(); render(); panel(); }
+  else if (p==='clearImgs'){ T.logo=''; T.heroImg=''; save(); render(); panel(); }
+  else if (p==='close') $('#panel').classList.remove('open');
+  else if (p==='copyLink'){ const u = 'https://claude.ai/artifact/VQCCrGTZVU5Nfd6NZk7UDY#lead-' + LEAD.id; navigator.clipboard.writeText(u).then(() => toast('Lead link copied'), () => toast(u)); }
+  else if (p==='copyJson'){ navigator.clipboard.writeText(JSON.stringify(LEAD, null, 1)).then(() => toast('Lead JSON copied'), () => toast('Copy not allowed here')); }
+  else if (p==='applyJson'){ try { const v = JSON.parse($('#leadIn').value); if (!v.name || !Array.isArray(v.dishes)) throw 0; v.dishes.forEach((d,i) => { if (!d.id) d.id = 'd' + i; }); if (!Array.isArray(v.bill) || !v.bill.length) v.bill = v.dishes.slice(0,5).map(d => [d.id,1]); v.id = v.id || 'custom'; v.custom = true; if (v.menuOverride == null) v.menuOverride = true; LEAD = v; applyLead(); toast('Lead applied'); } catch(e){ toast('That JSON isn’t a lead profile'); } }
+});
+$('#panel').addEventListener('change', e => {
+  const el = e.target; if (el.dataset.p === 'lead'){ if (el.value !== '__custom') loadLead(el.value); return; }
+  const k = el.dataset.k; if (!k) return;
+  if (el.dataset.p==='f'){ const f = el.files && el.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { T[k]=r.result; save(); render(); panel(); }; r.readAsDataURL(f); return; }
+  T.preset = 'custom'; setT(k, el.value);
+});
+$('#panel').addEventListener('input', e => { const el=e.target, k=el.dataset.k; if (k && el.type==='color'){ T[k]=el.value; T.preset='custom'; applyTheme(); } });
+$('#fab').addEventListener('click', () => { panel(); $('#panel').classList.add('open'); });
+function syncJump(){ document.querySelectorAll('[data-p=jump]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v===S.screen))); }
+function fit(){
+  const f = $('#frame'); document.body.classList.toggle('framed', T.frame !== false); document.body.classList.toggle('nofr', T.frame === false);
+  if (DEMO && T.frame === false){ f.style.transform=''; return; }
+  if (innerWidth <= 820){ $('#pclose').style.display=''; f.style.transform = T.frame !== false ? 'scale(' + Math.min((innerHeight-76)/868, (innerWidth-20)/414) + ')' : ''; return; }
+  $('#pclose').style.display='none';
+  const k = Math.min(1, (innerHeight-32)/868, (innerWidth-(DEMO?0:340)-60)/414); f.style.transform = 'scale(' + Math.max(.4,k) + ')';
+}
+addEventListener('resize', fit);
+function syncProducts(){ try{ const k='qlubPatProducts.v3', o=JSON.parse(localStorage.getItem(k)||'null')||{}; const n=Object.assign(o,{ payAt:T.payAt, orderPay:T.orderPay, menu:T.menu, split:T.split, tip:T.tips, qlubPlus:QP() }); const v=JSON.stringify(n); if (localStorage.getItem(k)!==v) localStorage.setItem(k,v); }catch(e){} }
+$('#app').addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('scr')){ const sb=$('.sbar'); if (sb && S.screen!=='landing') sb.classList.toggle('solid', e.target.scrollTop > 24); } }, true);
+$('#menuBack').addEventListener('click', () => { S.menuOpen=false; render(); syncJump(); });
+addEventListener('message', e => { const d = e.data; if (!d || d.type !== 'qlub-host') return;
+  if (d.action === 'payBill'){ S.menuOpen=false; go('bill'); } else if (d.action === 'login'){ S.sheet='login'; S.otp=''; render(); } else if (d.action === 'close'){ S.menuOpen=false; render(); } });
+setInterval(() => { if (S.screen==='landing' && !S.signed && !S.menuOpen && !S.sheet && !S.teaser){ const sh=document.getElementById('lgShell'); if (!sh) return; const els=[...sh.querySelectorAll('.lgw>span')], n=els.length, prev=(S.lgStep||0)%n; S.lgStep=(S.lgStep||0)+1; const cur=S.lgStep%n; els.forEach((e,i) => { e.classList.toggle('on', i===cur); e.classList.toggle('prev', i===prev); }); } }, 3600);
+fit(); render(); panel(); initLeads();
+}
+</script>
+</body>
+</html>

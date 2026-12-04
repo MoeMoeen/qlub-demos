@@ -1,0 +1,431 @@
+{
+ "id": "sexy-fish-london",
+ "name": "Sexy Fish",
+ "mark": "SF",
+ "cuisine": "Japanese-inspired seafood",
+ "area": "Mayfair",
+ "table": "7",
+ "currency": {
+  "code": "GBP",
+  "symbol": "£",
+  "locale": "en-GB"
+ },
+ "serviceRate": 0.145,
+ "address": "Berkeley Square House, Berkeley Square, London W1J 6BR",
+ "phone": "+44 20 3764 2000",
+ "website": "sexyfish.com",
+ "heroImg": "leads/sexy-fish-london/hero.jpg",
+ "photos": [
+  "leads/sexy-fish-london/hero.jpg",
+  "leads/sexy-fish-london/g6.jpg",
+  "leads/sexy-fish-london/g1.jpg",
+  "leads/sexy-fish-london/g3.jpg",
+  "leads/sexy-fish-london/g5.jpg",
+  "leads/sexy-fish-london/g10.jpg",
+  "leads/sexy-fish-london/g11.jpg",
+  "leads/sexy-fish-london/g2.jpg",
+  "leads/sexy-fish-london/g0.jpg"
+ ],
+ "menuOverride": true,
+ "google": {
+  "rating": 4.2,
+  "reviewCount": 6878,
+  "priceLevel": "££££",
+  "hours": {
+   "opens": "12:00 PM",
+   "closes": "1:00 AM"
+  },
+  "reviews": [
+   {
+    "author": "Google reviewer",
+    "rating": 5,
+    "text": "We absolutely loved everything about Sexy Fish. From the moment we walked in, the atmosphere, beautiful interior, great music and incredible service made the evening feel special. The food was delicious, beautifully presented and full of flavour. Every dish was a pleasure, and the attention to detail was impressive."
+   },
+   {
+    "author": "Google reviewer",
+    "rating": 5,
+    "text": "We had a fantastic experience here from start to finish. The atmosphere was lovely, the food was delicious, and we genuinely couldn’t fault it. All the staff were friendly and welcoming, but Martin really stood out and is a real credit to the company. His recommendations were spot on."
+   },
+   {
+    "author": "Google reviewer",
+    "rating": 4,
+    "text": "I loved this place, we had a table out in the little terrace, with the view of Berkeley Square, good service, food was good and quickly served, delicious dessert, staff super friendly. Drinks in the evening are really good and great atmosphere."
+   }
+  ],
+  "photoCount": null,
+  "distribution": [
+   {
+    "stars": 5,
+    "pct": 64
+   },
+   {
+    "stars": 4,
+    "pct": 16
+   },
+   {
+    "stars": 3,
+    "pct": 8
+   },
+   {
+    "stars": 2,
+    "pct": 4
+   },
+   {
+    "stars": 1,
+    "pct": 9
+   }
+  ],
+  "highlights": [
+   "Sushi",
+   "Welcoming staff",
+   "Kimchi fried rice",
+   "Cheesecake",
+   "Live music"
+  ]
+ },
+ "dishes": [
+  {
+   "cat": "Starters",
+   "name": "Steamed edamame",
+   "desc": "With salt",
+   "price": 5,
+   "tags": [
+    "vg"
+   ],
+   "id": "sf00"
+  },
+  {
+   "cat": "Starters",
+   "name": "Gillardeau oysters",
+   "desc": "Price per oyster",
+   "price": 7,
+   "tags": [],
+   "id": "sf01"
+  },
+  {
+   "cat": "Starters",
+   "name": "Caviar Kiss",
+   "desc": "Bollinger PN VZ19 champagne, butter brioche, 5g Imperial caviar",
+   "price": 39,
+   "tags": [],
+   "id": "sf02"
+  },
+  {
+   "cat": "Starters",
+   "name": "Royal Siberian caviar",
+   "desc": "30g",
+   "price": 75,
+   "tags": [],
+   "id": "sf03"
+  },
+  {
+   "cat": "Starters",
+   "name": "Imperial caviar",
+   "desc": "30g",
+   "price": 95,
+   "tags": [],
+   "id": "sf04"
+  },
+  {
+   "cat": "Starters",
+   "name": "Oscietra caviar",
+   "desc": "30g",
+   "price": 120,
+   "tags": [],
+   "id": "sf05"
+  },
+  {
+   "cat": "Starters",
+   "name": "Akami",
+   "desc": "Bluefin tuna, Spain · sashimi or nigiri",
+   "price": 14,
+   "tags": [],
+   "id": "sf06"
+  },
+  {
+   "cat": "Starters",
+   "name": "Chu-Toro",
+   "desc": "Medium fatty tuna, Spain · sashimi or nigiri",
+   "price": 18,
+   "tags": [],
+   "id": "sf07"
+  },
+  {
+   "cat": "Starters",
+   "name": "O-Toro",
+   "desc": "Fatty tuna, Spain · sashimi or nigiri",
+   "price": 21,
+   "tags": [],
+   "id": "sf08"
+  },
+  {
+   "cat": "Starters",
+   "name": "Hamachi",
+   "desc": "Yellowtail, Denmark · sashimi or nigiri",
+   "price": 14,
+   "tags": [],
+   "id": "sf09"
+  },
+  {
+   "cat": "Starters",
+   "name": "Sake",
+   "desc": "Salmon, Scotland · sashimi or nigiri",
+   "price": 13,
+   "tags": [],
+   "id": "sf10"
+  },
+  {
+   "cat": "Starters",
+   "name": "Zuwaigani",
+   "desc": "Snow crab, Canada · sashimi or nigiri",
+   "price": 19,
+   "tags": [],
+   "id": "sf11"
+  },
+  {
+   "cat": "Starters",
+   "name": "Tarabagani",
+   "desc": "King crab, Norway · sashimi or nigiri",
+   "price": 21,
+   "tags": [],
+   "id": "sf12"
+  },
+  {
+   "cat": "Starters",
+   "name": "Unagi",
+   "desc": "Freshwater eel, Japan · sashimi or nigiri",
+   "price": 13,
+   "tags": [],
+   "id": "sf13"
+  },
+  {
+   "cat": "Mains",
+   "name": "3 varieties sashimi",
+   "desc": "6 pieces",
+   "price": 29,
+   "tags": [],
+   "id": "sf14"
+  },
+  {
+   "cat": "Mains",
+   "name": "5 varieties sashimi",
+   "desc": "10 pieces",
+   "price": 44,
+   "tags": [],
+   "id": "sf15"
+  },
+  {
+   "cat": "Mains",
+   "name": "8 nigiri selection",
+   "desc": "Chef's selection of nigiri",
+   "price": 38,
+   "tags": [],
+   "id": "sf16"
+  },
+  {
+   "cat": "Mains",
+   "name": "Vegan sushi",
+   "desc": "10 pieces",
+   "price": 26,
+   "tags": [
+    "vg"
+   ],
+   "id": "sf17"
+  },
+  {
+   "cat": "Mains",
+   "name": "Miyabi platter",
+   "desc": "Signature and classic nigiri, maki and sashimi, to share",
+   "price": 95,
+   "tags": [],
+   "id": "sf18",
+   "img": "leads/sexy-fish-london/g1.jpg"
+  },
+  {
+   "cat": "Mains",
+   "name": "Takumi platter",
+   "desc": "Premium nigiri, maki and sashimi, to share",
+   "price": 135,
+   "tags": [],
+   "id": "sf19"
+  },
+  {
+   "cat": "Sides",
+   "name": "Miso soup",
+   "desc": "",
+   "price": 7,
+   "tags": [],
+   "id": "sf20"
+  },
+  {
+   "cat": "Sides",
+   "name": "Grilled sweet potato",
+   "desc": "",
+   "price": 9,
+   "tags": [
+    "vg"
+   ],
+   "id": "sf21"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Ice creams & sorbets",
+   "desc": "Three scoops: bubblegum, black sesame, chocolate & caramel, coconut & lemongrass, lychee & raspberry, mango & passion fruit",
+   "price": 12,
+   "tags": [],
+   "id": "sf22"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Sexy Fish festive platter",
+   "desc": "Dessert platter",
+   "price": 52,
+   "tags": [],
+   "id": "sf23"
+  },
+  {
+   "cat": "Desserts",
+   "name": "OMG platter",
+   "desc": "Dessert platter for 4-6 people",
+   "price": 75,
+   "tags": [],
+   "id": "sf24"
+  },
+  {
+   "cat": "Drinks",
+   "name": "First Shadow",
+   "desc": "Tanqueray No Ten gin, Campari, chipotle, blueberry, aperitif wines",
+   "price": 21,
+   "tags": [],
+   "id": "sf25"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Open Your Eyes",
+   "desc": "Haku vodka, Aperol, thyme, strawberry, verjus",
+   "price": 18,
+   "tags": [],
+   "id": "sf26"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Pachadi Club",
+   "desc": "Casamigos mezcal, pineapple, coriander, fennel seed, curry leaf, soda",
+   "price": 24,
+   "tags": [],
+   "id": "sf27"
+  },
+  {
+   "cat": "Drinks",
+   "name": "For Grace",
+   "desc": "The Lost Explorer Espadín mezcal, grapefruit, Thai basil",
+   "price": 19,
+   "tags": [],
+   "id": "sf28"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Ch-Iki",
+   "desc": "Don Julio Blanco tequila, rice orgeat, pink peppercorn, sticky mango, yuzu",
+   "price": 20,
+   "tags": [],
+   "id": "sf29"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Lucid Dream",
+   "desc": "Ketel One vodka, sake, lychee, sakura, pickled radish",
+   "price": 18,
+   "tags": [],
+   "id": "sf30"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Another Matcha?",
+   "desc": "Another Hendrick's gin, matcha, yuzu curaçao",
+   "price": 18,
+   "tags": [],
+   "id": "sf31"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Lily's Song",
+   "desc": "Código 1530 Rosa tequila, strawberry, lily, cedarwood",
+   "price": 21,
+   "tags": [],
+   "id": "sf32"
+  },
+  {
+   "cat": "Drinks",
+   "name": "The Boundary",
+   "desc": "Suntory Toki whisky, pear, jasmine, tonka, CO2",
+   "price": 16,
+   "tags": [],
+   "id": "sf33"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Better Call Sharon",
+   "desc": "Don Julio Blanco tequila, tomato, basil, persimmon",
+   "price": 21,
+   "tags": [],
+   "id": "sf34"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Espresso Martini",
+   "desc": "After-dinner cocktail",
+   "price": 18,
+   "tags": [],
+   "id": "sf35"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Don Julio 1942 Espresso Martini",
+   "desc": "After-dinner cocktail",
+   "price": 35,
+   "tags": [],
+   "id": "sf36"
+  },
+  {
+   "cat": "Other",
+   "name": "Cover charge",
+   "desc": "Per person",
+   "price": 2,
+   "tags": [],
+   "id": "sf37"
+  }
+ ],
+ "bill": [
+  [
+   "sf15",
+   1
+  ],
+  [
+   "sf18",
+   1
+  ],
+  [
+   "sf00",
+   1
+  ],
+  [
+   "sf30",
+   2
+  ],
+  [
+   "sf35",
+   1
+  ],
+  [
+   "sf37",
+   2
+  ]
+ ],
+ "sources": [
+  "sexyfish.com/menus (à la carte Dec 2026, dessert Nov 2026, Depths cocktail book)",
+  "Google Maps listing (rating, review count, hours, phone, reviews)",
+  "Service charge 14.5% and £2 cover charge as printed on the menus",
+  "Google Maps photos (9) via Apify Google Maps scraper"
+ ]
+}

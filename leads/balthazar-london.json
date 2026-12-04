@@ -1,0 +1,586 @@
+{
+ "id": "balthazar-london",
+ "name": "Balthazar",
+ "mark": "B",
+ "cuisine": "French brasserie",
+ "area": "Covent Garden",
+ "table": "14",
+ "currency": {
+  "code": "GBP",
+  "symbol": "£",
+  "locale": "en-GB"
+ },
+ "serviceRate": 0.125,
+ "address": "4-6 Russell St, London WC2B 5HZ",
+ "phone": "+44 20 3301 1155",
+ "website": "balthazarlondon.com",
+ "heroImg": "",
+ "photos": [],
+ "menuOverride": true,
+ "google": {
+  "rating": 4.3,
+  "reviewCount": 5199,
+  "priceLevel": "££",
+  "hours": {
+   "opens": "11:30 AM",
+   "closes": "10:45 PM"
+  },
+  "reviews": [
+   {
+    "author": "Google reviewer",
+    "rating": 5,
+    "text": "We celebrate my wife's birthday on a Saturday evening on Baltazar - just the two of us. The food and wine was excellent - I like escargout very much, but you can't find them in many restaurants. The restaurant was very busy at the time of our visit but the service was very good, attentive, friendly and professional. We always come back here when we want to have excelent food and good atmosphere."
+   },
+   {
+    "author": "Google reviewer",
+    "rating": 5,
+    "text": "Amazing restaurant with fantastic staff. We took our 2 children, (7 and 5) and they had the children's menu which included a gift (a boxed teddy) which they loved. The children's food options were great and included a drink and dessert. Our food was also delightful, we opted for the set menu but upgraded to incl. The Steak Frites, which was delicious. Aside from the food, the staff were highly attentive and welcoming. 100% recommend, with or without kids."
+   },
+   {
+    "author": "Google reviewer",
+    "rating": 4,
+    "text": "We were going to the theater nearby so we took the advantage of trying this restaurant. I must say it was good. They have a pre-theatre dinner which was fairly reasonable, two courses 25 pounds. I had Seabass. It was good. It had some cabbage and vegetables under it and for the starters I had the tomato soup."
+   }
+  ]
+ },
+ "dishes": [
+  {
+   "cat": "Starters",
+   "name": "Onion soup gratinée",
+   "desc": "Emmental cheese and croutons",
+   "price": 12,
+   "tags": [
+    "v"
+   ],
+   "id": "b00"
+  },
+  {
+   "cat": "Starters",
+   "name": "Escargots",
+   "desc": "Garlic, parsley and Pernod butter",
+   "price": 14,
+   "tags": [],
+   "id": "b01"
+  },
+  {
+   "cat": "Starters",
+   "name": "Duck liver and cognac parfait",
+   "desc": "Spiced pear and cranberry chutney, toasted brioche",
+   "price": 12,
+   "tags": [],
+   "id": "b02"
+  },
+  {
+   "cat": "Starters",
+   "name": "Gravadlax",
+   "desc": "House cured salmon, horseradish cream, pickled fennel and rye bread",
+   "price": 14,
+   "tags": [],
+   "id": "b03"
+  },
+  {
+   "cat": "Starters",
+   "name": "Sautéed king prawns",
+   "desc": "Vegetable julienne, lobster sauce, parmesan and savoury herb crumb",
+   "price": 16,
+   "tags": [],
+   "id": "b04"
+  },
+  {
+   "cat": "Starters",
+   "name": "Baked camembert",
+   "desc": "Truffled honey, rosemary and garlic toasted crostini",
+   "price": 14,
+   "tags": [
+    "v"
+   ],
+   "id": "b05"
+  },
+  {
+   "cat": "Starters",
+   "name": "Roasted beetroots and goats curd",
+   "desc": "Orange, glazed walnuts and chive salad",
+   "price": 13,
+   "tags": [
+    "v"
+   ],
+   "id": "b06"
+  },
+  {
+   "cat": "Starters",
+   "name": "Buffalo mozzarella",
+   "desc": "Roasted marinaded peppers, basil and capers",
+   "price": 13,
+   "tags": [
+    "v"
+   ],
+   "id": "b07"
+  },
+  {
+   "cat": "Starters",
+   "name": "Balthazar baby gem salad",
+   "desc": "Baby gem, quinoa, beetroot, butternut squash, feta, toasted walnuts, cranberries, honey mustard dressing",
+   "price": 12,
+   "tags": [
+    "vg"
+   ],
+   "id": "b08"
+  },
+  {
+   "cat": "Starters",
+   "name": "Hand picked Dorset crab",
+   "desc": "Roasted tomato and basil sauce, herb crouton",
+   "price": 16,
+   "tags": [],
+   "id": "b09"
+  },
+  {
+   "cat": "Starters",
+   "name": "Steak tartare",
+   "desc": "Beef striploin, quail egg yolk and toast",
+   "price": 16,
+   "tags": [],
+   "id": "b10"
+  },
+  {
+   "cat": "Starters",
+   "name": "Oysters",
+   "desc": "Six rock oysters",
+   "price": 25,
+   "tags": [],
+   "id": "b11"
+  },
+  {
+   "cat": "Starters",
+   "name": "Royal Baerii caviar (30g)",
+   "desc": "Served with blinis and crème fraîche",
+   "price": 58,
+   "tags": [],
+   "id": "b12"
+  },
+  {
+   "cat": "Mains",
+   "name": "Moules marinière & frites",
+   "desc": "White wine, shallots, cream and parsley",
+   "price": 21,
+   "tags": [],
+   "id": "b13"
+  },
+  {
+   "cat": "Mains",
+   "name": "Sole goujons",
+   "desc": "Tartare sauce, pommes frites",
+   "price": 22,
+   "tags": [],
+   "id": "b14"
+  },
+  {
+   "cat": "Mains",
+   "name": "Baked Shetland salmon",
+   "desc": "Giant couscous, fresh herbs and niçoise olive tapenade",
+   "price": 29,
+   "tags": [],
+   "id": "b15"
+  },
+  {
+   "cat": "Mains",
+   "name": "Seared hand dived scallops",
+   "desc": "Sautéed large leaf spinach, roasted tomato vinaigrette",
+   "price": 36,
+   "tags": [],
+   "id": "b16"
+  },
+  {
+   "cat": "Mains",
+   "name": "Lobster linguini",
+   "desc": "Sunblushed tomatoes, spring onions, chilli, fresh herbs and lemon",
+   "price": 40,
+   "tags": [],
+   "id": "b17"
+  },
+  {
+   "cat": "Mains",
+   "name": "Balthazar hamburger",
+   "desc": "Served with frites",
+   "price": 21,
+   "tags": [],
+   "id": "b18"
+  },
+  {
+   "cat": "Mains",
+   "name": "Confit duck leg",
+   "desc": "Pommes purée, Alsace bacon lardons, baby onions, mushrooms and red wine jus",
+   "price": 29,
+   "tags": [],
+   "id": "b19"
+  },
+  {
+   "cat": "Mains",
+   "name": "Braised lamb shank",
+   "desc": "Moutarde de Meaux pommes purée, watercress, rosemary jus",
+   "price": 33,
+   "tags": [],
+   "id": "b20"
+  },
+  {
+   "cat": "Mains",
+   "name": "Wild mushroom risotto",
+   "desc": "Chestnut crumb, goats cheese and truffle oil",
+   "price": 21,
+   "tags": [
+    "v"
+   ],
+   "id": "b21"
+  },
+  {
+   "cat": "Mains",
+   "name": "Roasted sweet potato",
+   "desc": "Turmeric hummus, almonds, feta, pea shoots and pomegranate",
+   "price": 21,
+   "tags": [
+    "vg"
+   ],
+   "id": "b22"
+  },
+  {
+   "cat": "Mains",
+   "name": "Chargrilled halloumi",
+   "desc": "Smoked aubergine, giant couscous, red pepper tapenade, toasted almonds and labneh",
+   "price": 21,
+   "tags": [
+    "v"
+   ],
+   "id": "b23"
+  },
+  {
+   "cat": "Mains",
+   "name": "Poulet frites",
+   "desc": "Grilled marinated half chicken, watercress, french fries and sauce verte",
+   "price": 27,
+   "tags": [],
+   "id": "b24"
+  },
+  {
+   "cat": "Mains",
+   "name": "Steak frites 8oz",
+   "desc": "Entrecôte, béarnaise sauce",
+   "price": 32,
+   "tags": [],
+   "id": "b25"
+  },
+  {
+   "cat": "Mains",
+   "name": "Côte de boeuf 12oz",
+   "desc": "28-day aged, red wine jus or béarnaise sauce",
+   "price": 42,
+   "tags": [],
+   "id": "b26"
+  },
+  {
+   "cat": "Mains",
+   "name": "Filet de boeuf 7oz",
+   "desc": "Peppercorn sauce",
+   "price": 38,
+   "tags": [],
+   "id": "b27"
+  },
+  {
+   "cat": "Sides",
+   "name": "Pommes frites",
+   "desc": "French fries",
+   "price": 6,
+   "tags": [
+    "vg"
+   ],
+   "id": "b28"
+  },
+  {
+   "cat": "Sides",
+   "name": "Pomme purée",
+   "desc": "Mashed potato",
+   "price": 7,
+   "tags": [
+    "v"
+   ],
+   "id": "b29"
+  },
+  {
+   "cat": "Sides",
+   "name": "Pommes sarladaises",
+   "desc": "Sarladaise potatoes",
+   "price": 7,
+   "tags": [],
+   "id": "b30"
+  },
+  {
+   "cat": "Sides",
+   "name": "Brussels sprouts and chestnuts",
+   "desc": "Buttered",
+   "price": 7,
+   "tags": [
+    "vg"
+   ],
+   "id": "b31"
+  },
+  {
+   "cat": "Sides",
+   "name": "Creamed spinach",
+   "desc": "Grated parmesan",
+   "price": 7,
+   "tags": [
+    "v"
+   ],
+   "id": "b32"
+  },
+  {
+   "cat": "Sides",
+   "name": "Haricots verts",
+   "desc": "With shallots",
+   "price": 6,
+   "tags": [
+    "v"
+   ],
+   "id": "b33"
+  },
+  {
+   "cat": "Sides",
+   "name": "Salad mesclun",
+   "desc": "Champagne vinaigrette",
+   "price": 6,
+   "tags": [
+    "vg"
+   ],
+   "id": "b34"
+  },
+  {
+   "cat": "Sides",
+   "name": "Tomato salad",
+   "desc": "Tomato salad",
+   "price": 6,
+   "tags": [
+    "vg"
+   ],
+   "id": "b35"
+  },
+  {
+   "cat": "Sides",
+   "name": "Macaroni cheese",
+   "desc": "Side portion",
+   "price": 8,
+   "tags": [
+    "v"
+   ],
+   "id": "b36"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Rum baba",
+   "desc": "Armagnac prunes and crème pâtissière",
+   "price": 10.5,
+   "tags": [],
+   "id": "b37"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Dark chocolate mousse",
+   "desc": "Shortbread biscuit, toasted almonds and salted caramel sauce",
+   "price": 10,
+   "tags": [],
+   "id": "b38"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Gâteau opéra",
+   "desc": "Layered coffee soaked sponge, espresso cream, chocolate ganache",
+   "price": 10,
+   "tags": [],
+   "id": "b39"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Crème brûlée",
+   "desc": "Caramelised sugar crust",
+   "price": 11.5,
+   "tags": [],
+   "id": "b40"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Blood orange soufflé",
+   "desc": "Orange crème anglaise",
+   "price": 12.5,
+   "tags": [],
+   "id": "b41"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Paris-Brest",
+   "desc": "Hazelnut praline and vanilla ice cream",
+   "price": 10.5,
+   "tags": [],
+   "id": "b42"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Pineapple posset",
+   "desc": "Warm madeleine biscuit",
+   "price": 10,
+   "tags": [],
+   "id": "b43"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Ice creams and sorbets",
+   "desc": "Vanilla, chocolate, pistachio, strawberry, lemon & raspberry",
+   "price": 9,
+   "tags": [],
+   "id": "b44"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Balthazar chocolate truffles",
+   "desc": "Coeur de ganache",
+   "price": 6,
+   "tags": [],
+   "id": "b45"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Café gourmand",
+   "desc": "Petit desserts, gâteau opéra, macaron and vanilla canelé with a single espresso",
+   "price": 9.95,
+   "tags": [],
+   "id": "b46"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Balthazar Martini",
+   "desc": "Gin martini with Provençal herbs and dry vermouth",
+   "price": 14,
+   "tags": [],
+   "id": "b47"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Cosmopolitan",
+   "desc": "Citrus vodka shaken with orange liqueur, cranberry and lime",
+   "price": 12,
+   "tags": [],
+   "id": "b48"
+  },
+  {
+   "cat": "Drinks",
+   "name": "French Martini",
+   "desc": "Vodka with berry liqueurs and pineapple juice",
+   "price": 15,
+   "tags": [],
+   "id": "b49"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Twinkle",
+   "desc": "Vodka and elderflower topped with sparkling wine",
+   "price": 13,
+   "tags": [],
+   "id": "b50"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Bramble",
+   "desc": "Gin with blackcurrant liqueur, lemon and sugar",
+   "price": 14,
+   "tags": [],
+   "id": "b51"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Peach Cobbler",
+   "desc": "Gin and sherry with peach liqueurs, lemon and sugar",
+   "price": 11,
+   "tags": [],
+   "id": "b52"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Clover Club",
+   "desc": "Gin with raspberry spirit, dry vermouth, lemon and sugar",
+   "price": 12,
+   "tags": [],
+   "id": "b53"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Mojito Royale",
+   "desc": "Aged rum with mint, lime, soda and sparkling wine",
+   "price": 13,
+   "tags": [],
+   "id": "b54"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Cranberry & Orange",
+   "desc": "Non-alcoholic citrus spirit, Italian spritz and cranberry juice",
+   "price": 9,
+   "tags": [],
+   "id": "b55"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Rosemary & Pomegranate",
+   "desc": "Italian spritz, spiced non-alcoholic spirit, grenadine and Mediterranean tonic",
+   "price": 9,
+   "tags": [],
+   "id": "b56"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Pineapple & Vanilla",
+   "desc": "Non-alcoholic gin with pineapple, vanilla, honey and lemon",
+   "price": 9,
+   "tags": [],
+   "id": "b57"
+  },
+  {
+   "cat": "Drinks",
+   "name": "Raspberry & Ginger",
+   "desc": "Raspberry and ginger with cranberry juice, mint and soda",
+   "price": 9,
+   "tags": [],
+   "id": "b58"
+  }
+ ],
+ "bill": [
+  [
+   "b00",
+   1
+  ],
+  [
+   "b01",
+   1
+  ],
+  [
+   "b25",
+   1
+  ],
+  [
+   "b19",
+   1
+  ],
+  [
+   "b28",
+   1
+  ],
+  [
+   "b47",
+   2
+  ],
+  [
+   "b40",
+   1
+  ]
+ ],
+ "sources": [
+  "balthazarlondon.com/menus (A la carte Nov 2026, Dessert Nov 2026, Drinks Jun 2026)",
+  "Google Maps listing (rating, review count, hours, phone, reviews)"
+ ]
+}

@@ -1,0 +1,659 @@
+{
+ "id": "bacchanalia-london",
+ "name": "Bacchanalia",
+ "mark": "B",
+ "cuisine": "Greek & Italian",
+ "area": "Mayfair",
+ "table": "14",
+ "currency": {
+  "code": "GBP",
+  "symbol": "£",
+  "locale": "en-GB"
+ },
+ "serviceRate": 0.145,
+ "address": "1-3 Mount St, London W1K 3NB",
+ "phone": "+44 20 3161 9720",
+ "website": "bacchanalia.co.uk",
+ "heroImg": "leads/bacchanalia-london/hero.jpg",
+ "photos": [
+  "leads/bacchanalia-london/hero.jpg",
+  "leads/bacchanalia-london/g20.jpg",
+  "leads/bacchanalia-london/g15.jpg",
+  "leads/bacchanalia-london/g2.jpg",
+  "leads/bacchanalia-london/g9.jpg",
+  "leads/bacchanalia-london/g5.jpg",
+  "leads/bacchanalia-london/g16.jpg",
+  "leads/bacchanalia-london/g1.jpg",
+  "leads/bacchanalia-london/g14.jpg",
+  "leads/bacchanalia-london/g3.jpg",
+  "leads/bacchanalia-london/g13.jpg"
+ ],
+ "menuOverride": true,
+ "google": {
+  "rating": 4.1,
+  "reviewCount": 5211,
+  "priceLevel": "£100+",
+  "hours": {
+   "opens": "12:00 PM",
+   "closes": "12:30 AM"
+  },
+  "reviews": [
+   {
+    "author": "Google reviewer",
+    "rating": 5,
+    "text": "We went to Bacchanalia for lunch and really enjoyed it. The food was delicious and beautifully presented, and the dining room itself is stunning. I loved the sculptures and all the little details that give the space such a theatrical feel."
+   },
+   {
+    "author": "Google reviewer",
+    "rating": 5,
+    "text": "Food is amazing, they sing opera every now and then. The aubergine side dish is incredibly delicious, and the tiramisu was really good too. You need to book in advance."
+   },
+   {
+    "author": "Google reviewer",
+    "rating": 4,
+    "text": "It has a lovely atmosphere and a beautiful, very instagrammable setting! The staff were genuinely kind and welcoming, which made the experience enjoyable."
+   }
+  ],
+  "photoCount": null,
+  "distribution": [
+   {
+    "stars": 5,
+    "pct": 65
+   },
+   {
+    "stars": 4,
+    "pct": 11
+   },
+   {
+    "stars": 3,
+    "pct": 7
+   },
+   {
+    "stars": 2,
+    "pct": 5
+   },
+   {
+    "stars": 1,
+    "pct": 12
+   }
+  ],
+  "highlights": [
+   "Truffle pasta",
+   "Tiramisu",
+   "Lobster pasta",
+   "Live music",
+   "Grilled octopus",
+   "Keftedes"
+  ]
+ },
+ "dishes": [
+  {
+   "cat": "Starters",
+   "name": "Bread basket",
+   "desc": "Red pepper smoked tarama, hummus",
+   "price": 16.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc00",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Tuna tartare",
+   "desc": "Citrus dressing, avocado, crispy spiced phyllo",
+   "price": 26.25,
+   "tags": [],
+   "id": "bc01",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Shrimp “Saganaki”",
+   "desc": "Tomato sauce, barrel-aged feta, ouzo",
+   "price": 24.25,
+   "tags": [],
+   "id": "bc02",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Keftedes",
+   "desc": "Greek-style meatballs, tomato relish, smoked yoghurt",
+   "price": 24.25,
+   "tags": [],
+   "id": "bc03",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Grilled Greek sausage",
+   "desc": "Aubergine, passata sauce, chillies, grilled bread",
+   "price": 26.25,
+   "tags": [],
+   "id": "bc04",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Truffle pizzetta",
+   "desc": "Gorgonzola dolce, black truffle",
+   "price": 27.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc05",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Grilled octopus",
+   "desc": "Greek fava purée, onion stifado, wild oregano dressing",
+   "price": 31.25,
+   "tags": [],
+   "id": "bc06",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Fried squid",
+   "desc": "Black garlic aioli",
+   "price": 24.25,
+   "tags": [],
+   "id": "bc07",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Cheese croquettes",
+   "desc": "Taleggio, provolone, cheddar, truffle mayonnaise",
+   "price": 19.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc08",
+   "group": "Sharing entrées"
+  },
+  {
+   "cat": "Starters",
+   "name": "Beef tartare",
+   "desc": "Confit egg yolk, Florina pepper sauce, spicy ’nduja",
+   "price": 26.25,
+   "tags": [],
+   "id": "bc09",
+   "group": "Raw"
+  },
+  {
+   "cat": "Starters",
+   "name": "Sea bream ceviche",
+   "desc": "Pear & yellow chilli dressing, lime, cucumber",
+   "price": 25.25,
+   "tags": [],
+   "id": "bc10",
+   "group": "Raw"
+  },
+  {
+   "cat": "Starters",
+   "name": "Beef carpaccio",
+   "desc": "Smoked cheese, pickled mushrooms, truffle mustard",
+   "price": 26,
+   "tags": [],
+   "id": "bc11",
+   "group": "Raw"
+  },
+  {
+   "cat": "Starters",
+   "name": "Yellowtail",
+   "desc": "Hazelnut dressing, watermelon radish, piment d’Espelette",
+   "price": 24,
+   "tags": [],
+   "id": "bc12",
+   "group": "Raw"
+  },
+  {
+   "cat": "Starters",
+   "name": "Crab royal",
+   "desc": "Crab mayo, pear, cucumber, salmon roe, homemade flatbread",
+   "price": 41.25,
+   "tags": [],
+   "id": "bc13",
+   "group": "Raw"
+  },
+  {
+   "cat": "Starters",
+   "name": "Oscietra caviar 50g",
+   "desc": "Served with bomboloni, ricotta & sour cream",
+   "price": 200,
+   "tags": [],
+   "id": "bc14",
+   "group": "Raw"
+  },
+  {
+   "cat": "Starters",
+   "name": "Beluga caviar 30g",
+   "desc": "Served with bomboloni, ricotta & sour cream",
+   "price": 225,
+   "tags": [],
+   "id": "bc15",
+   "group": "Raw"
+  },
+  {
+   "cat": "Mains",
+   "name": "Carbonara",
+   "desc": "Smoked beef bacon, cured egg yolk, black lime",
+   "price": 33.25,
+   "tags": [],
+   "id": "bc16",
+   "group": "Pasta"
+  },
+  {
+   "cat": "Mains",
+   "name": "Tagliatelle truffle",
+   "desc": "Mushroom butter, black truffle",
+   "price": 39.75,
+   "tags": [
+    "v"
+   ],
+   "id": "bc17",
+   "group": "Pasta"
+  },
+  {
+   "cat": "Mains",
+   "name": "Rigatoni ragù",
+   "desc": "Beef ragù, Parmesan",
+   "price": 30.25,
+   "tags": [],
+   "id": "bc18",
+   "group": "Pasta"
+  },
+  {
+   "cat": "Mains",
+   "name": "Devon crab linguine",
+   "desc": "Lemon, chilli, herb butter, platinum caviar",
+   "price": 39.25,
+   "tags": [],
+   "id": "bc19",
+   "img": "leads/bacchanalia-london/g16.jpg",
+   "group": "Pasta"
+  },
+  {
+   "cat": "Mains",
+   "name": "Lobster paccheri",
+   "desc": "Black truffle, creamy bisque sauce",
+   "price": 64.25,
+   "tags": [],
+   "id": "bc20",
+   "group": "Pasta"
+  },
+  {
+   "cat": "Mains",
+   "name": "Saffron risotto",
+   "desc": "Maitake mushrooms, sour cherries with verjus, roasted chestnut",
+   "price": 36.5,
+   "tags": [
+    "v"
+   ],
+   "id": "bc21",
+   "group": "Pasta"
+  },
+  {
+   "cat": "Mains",
+   "name": "Fried lasagna (3 pcs)",
+   "desc": "“Pastitsada” chicken Bolognese, kefalotyri cheese sauce",
+   "price": 18.25,
+   "tags": [],
+   "id": "bc22",
+   "group": "Pasta"
+  },
+  {
+   "cat": "Mains",
+   "name": "Chicken skewer",
+   "desc": "Grilled oyster mushrooms, ginger & lemon mayo",
+   "price": 38.25,
+   "tags": [],
+   "id": "bc23",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Rib-eye on the bone 400g",
+   "desc": "Grape mustard, thyme butter",
+   "price": 58,
+   "tags": [],
+   "id": "bc24",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Strip loin tagliata",
+   "desc": "Green peppercorn sauce, pickled onion",
+   "price": 47.25,
+   "tags": [],
+   "id": "bc25",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Butterflied sea bream",
+   "desc": "Mixed heritage tomato, basil, salsa verde",
+   "price": 39.25,
+   "tags": [],
+   "id": "bc26",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Salt crust sea bass",
+   "desc": "Citrus dressing",
+   "price": 55.25,
+   "tags": [],
+   "id": "bc27",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Grilled jumbo prawns",
+   "desc": "Sriracha bisque, spicy mayo, grilled sourdough",
+   "price": 51,
+   "tags": [],
+   "id": "bc28",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Grilled lamb chops",
+   "desc": "Smoked aubergine, red pepper relish, aged feta",
+   "price": 47.25,
+   "tags": [],
+   "id": "bc29",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Smoked short rib",
+   "desc": "Bacchanalia seasoning blend, mustard & honey sauce",
+   "price": 55,
+   "tags": [],
+   "id": "bc30",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Slow cooked osso buco",
+   "desc": "Truffle mashed potatoes, confit egg yolk, potato foam",
+   "price": 68,
+   "tags": [],
+   "id": "bc31",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Lamb in the “Gastra” 1kg",
+   "desc": "Slow cooked shoulder, roasted potatoes, lemon sabayon",
+   "price": 91,
+   "tags": [],
+   "id": "bc32",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "Lamb shank",
+   "desc": "Orzo pasta, whole grain mustard, citrus, gremolada",
+   "price": 64,
+   "tags": [],
+   "id": "bc33",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Mains",
+   "name": "T-bone steak 1kg",
+   "desc": "Beef tallow, herbal chimichurri",
+   "price": 160,
+   "tags": [],
+   "id": "bc34",
+   "group": "Open fire"
+  },
+  {
+   "cat": "Starters",
+   "name": "Baked feta",
+   "desc": "Fermented honey, chilli, crispy phyllo",
+   "price": 18.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc35",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Aubergine “Cretan”",
+   "desc": "Smoked tomato, aged feta, oregano",
+   "price": 15.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc36",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Roasted Delica pumpkin",
+   "desc": "Yoghurt and feta mousse, pumpkin purée, Kalamata olive crumble",
+   "price": 19.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc37",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Burrata",
+   "desc": "Aubergine, sun-dried tomato, roasted red peppers",
+   "price": 24.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc38",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Greek salad",
+   "desc": "Barrel-aged feta, tomatoes, cucumber, Kalamata olives",
+   "price": 24.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc39",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Beetroot salad",
+   "desc": "Baby gem, radicchio, navelina orange, blood orange dressing",
+   "price": 23.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc40",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Avocado salad",
+   "desc": "Ajo blanco, roasted beetroots, macadamia nuts, jalapeño honey",
+   "price": 23.25,
+   "tags": [
+    "vg"
+   ],
+   "id": "bc41",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Cabbage skewer",
+   "desc": "Spicy mayo, almond & grape sauce, macadamia nuts",
+   "price": 24,
+   "tags": [
+    "vg"
+   ],
+   "id": "bc42",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Starters",
+   "name": "Seasonal crudité",
+   "desc": "Aleppo peppers",
+   "price": 13.25,
+   "tags": [
+    "vg"
+   ],
+   "id": "bc43",
+   "group": "Mezze & salads"
+  },
+  {
+   "cat": "Sides",
+   "name": "Greek fried potatoes",
+   "desc": "Parmesan, truffle mayo",
+   "price": 13.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc44"
+  },
+  {
+   "cat": "Sides",
+   "name": "Green beans",
+   "desc": "Fresh tomato sauce, mint, sherry vinegar",
+   "price": 12.25,
+   "tags": [
+    "vg"
+   ],
+   "id": "bc45"
+  },
+  {
+   "cat": "Sides",
+   "name": "Tomato salad",
+   "desc": "Basil vinaigrette, lemon salt",
+   "price": 12.25,
+   "tags": [
+    "vg"
+   ],
+   "id": "bc46"
+  },
+  {
+   "cat": "Sides",
+   "name": "Grilled mushrooms",
+   "desc": "Oyster, portobello and eryngii mushrooms",
+   "price": 14.25,
+   "tags": [
+    "vg"
+   ],
+   "id": "bc47"
+  },
+  {
+   "cat": "Sides",
+   "name": "Golden jacket potato",
+   "desc": "Graviera sauce, smoked paprika",
+   "price": 13,
+   "tags": [
+    "v"
+   ],
+   "id": "bc48"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Bacchanalia tiramisu",
+   "desc": "Mascarpone cream, coffee namelaka, savoiardi biscuit",
+   "price": 17.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc49",
+   "img": "leads/bacchanalia-london/g1.jpg"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Half-baked chocolate cookie",
+   "desc": "Chocolate chips, vanilla ice cream, pistachio praline",
+   "price": 18.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc50"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Basque cheesecake",
+   "desc": "Fig leaf ice cream, burnt figs, ginger crumble",
+   "price": 19.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc51"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Apple crumble",
+   "desc": "Warm apple compote, cinnamon crumble, green apple sorbet",
+   "price": 15.25,
+   "tags": [
+    "v"
+   ],
+   "id": "bc52"
+  },
+  {
+   "cat": "Desserts",
+   "name": "Apollo’s Golden Bar",
+   "desc": "Hazelnut cream wafer, white chocolate, vanilla ice cream",
+   "price": 31,
+   "tags": [
+    "v"
+   ],
+   "id": "bc53"
+  },
+  {
+   "cat": "Other",
+   "name": "Cover charge",
+   "desc": "Per person",
+   "price": 2,
+   "tags": [],
+   "id": "bc54"
+  }
+ ],
+ "bill": [
+  [
+   "bc01",
+   1
+  ],
+  [
+   "bc06",
+   1
+  ],
+  [
+   "bc17",
+   1
+  ],
+  [
+   "bc20",
+   1
+  ],
+  [
+   "bc44",
+   1
+  ],
+  [
+   "bc49",
+   2
+  ],
+  [
+   "bc54",
+   2
+  ]
+ ],
+ "sources": [
+  "bacchanalia.co.uk/menus (À la carte from 26.10.26, Desserts)",
+  "Google Maps listing"
+ ]
+}

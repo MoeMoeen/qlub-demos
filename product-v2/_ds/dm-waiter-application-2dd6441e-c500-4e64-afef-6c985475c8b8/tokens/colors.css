@@ -1,0 +1,87 @@
+/* ============================================================
+   qlub — Color tokens
+   Extracted from the qlub merchant app Figma file.
+   Base palette + semantic aliases.
+   ============================================================ */
+
+:root {
+  /* ---- Ink / text (near-black neutrals) ---- */
+  --ink-900: rgb(6, 2, 1);        /* deepest text */
+  --ink-800: rgb(12, 12, 12);     /* primary text / black surfaces */
+  --ink-700: rgb(26, 28, 35);     /* headings */
+  --ink-600: rgb(33, 32, 46);     /* strong body */
+  --ink-500: rgb(50, 53, 71);
+
+  /* ---- Slate / muted greys (secondary text + borders) ---- */
+  --slate-600: rgb(80, 83, 101);  /* nav labels, icons */
+  --slate-500: rgb(97, 100, 117); /* secondary text */
+  --slate-400: rgb(99, 103, 123);
+  --slate-300: rgb(135, 135, 167);/* tertiary / placeholder */
+
+  /* ---- Surfaces ---- */
+  --white: rgb(255, 255, 255);
+  --canvas: rgb(248, 248, 251);   /* app background */
+  --canvas-alt: rgb(249, 249, 253);
+  --surface-frost: rgba(249, 249, 253, 0.7); /* frosted card (with blur) */
+
+  /* ---- Hairline borders ---- */
+  --line-100: rgb(238, 238, 246);
+  --line-200: rgb(235, 236, 242);
+  --line-300: rgb(234, 234, 241);
+  --line-400: rgb(215, 217, 228);
+
+  /* ---- Brand purple (accent / interactive) ---- */
+  --purple-600: rgb(125, 0, 212); /* primary accent */
+  --purple-100: rgba(125, 0, 212, 0.10);
+
+  /* ---- Success green ---- */
+  --green-600: rgb(8, 123, 54);
+  --green-100: rgba(8, 123, 54, 0.10);
+
+  /* ---- Alert orange (urgent / needs attention / to-do) ---- */
+  --orange-600: rgb(247, 86, 27);
+  --orange-100: rgba(247, 86, 27, 0.10);
+
+  /* ---- Warning amber ---- */
+  --amber-500: rgb(250, 166, 26);
+  --amber-600: rgb(247, 158, 27);
+  --amber-100: rgba(250, 166, 26, 0.10);
+
+  /* ===========================================================
+     Semantic aliases — prefer these in components
+     =========================================================== */
+
+  /* Text */
+  --text-primary: var(--ink-800);
+  --text-heading: var(--ink-700);
+  --text-strong: var(--ink-600);
+  --text-secondary: var(--slate-500);
+  --text-tertiary: var(--slate-300);
+  --text-on-dark: var(--white);
+  --text-link: var(--purple-600);
+
+  /* Surfaces */
+  --surface-app: var(--canvas);
+  --surface-card: var(--white);
+  --surface-sunken: var(--canvas-alt);
+  --surface-inverse: var(--ink-800);   /* black buttons / FAB */
+
+  /* Borders */
+  --border-subtle: var(--line-200);
+  --border-default: var(--line-400);
+
+  /* Interactive */
+  --accent: var(--purple-600);
+  --accent-soft: var(--purple-100);
+
+  /* Status */
+  --status-live: var(--green-600);
+  --status-live-soft: var(--green-100);
+  --status-alert: var(--orange-600);
+  --status-alert-soft: var(--orange-100);
+  --status-warn: var(--amber-500);
+  --status-warn-soft: var(--amber-100);
+
+  /* Progress track */
+  --track: var(--line-200);
+}

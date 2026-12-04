@@ -1,0 +1,51 @@
+/* ============================================================
+   qlub — Spacing, radii & elevation
+   App is built on a 4px base grid. Screen gutter = 20–24px.
+   ============================================================ */
+
+:root {
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;   /* common screen gutter */
+  --space-6: 24px;   /* header gutter */
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --gutter: var(--space-5);
+
+  /* ---- Corner radii ---- */
+  --radius-xs: 6px;    /* badges / tags */
+  --radius-sm: 12px;   /* small tiles, inputs */
+  --radius-md: 16px;   /* cards (default) */
+  --radius-lg: 24px;   /* bottom sheets, large containers */
+  --radius-device: 56px;
+  --radius-pill: 100px;/* buttons, chips, FAB, toggles */
+  --radius-full: 9999px;
+
+  /* ---- Elevation (qlub uses wide, soft, low-opacity shadows) ---- */
+  --shadow-card: 0px 2px 42px 0px rgba(0, 0, 0, 0.08);
+  --shadow-soft: 0px 2px 42px 0px rgba(0, 0, 0, 0.10);
+  --shadow-float: 0px 2px 42px 0px rgba(33, 32, 46, 0.20); /* FAB / floating */
+  --shadow-pop: 0px 10px 15px 0px rgba(0, 0, 0, 0.15);     /* avatars / popovers */
+
+  /* Frosted-glass blur amount */
+  --blur-frost: 24px;
+
+  /* Hairline inset border helper (use as box-shadow) */
+  --hairline: inset 0 0 0 1px var(--border-subtle);
+
+  /* ---- Motion ---- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* @kind other */
+  --dur-fast: 120ms; /* @kind other */
+  --dur-base: 200ms; /* @kind other */
+  --dur-slow: 320ms; /* @kind other */
+
+  /* Interaction state helpers */
+  --press-scale: 0.97; /* @kind other */
+  --hover-dim: 0.92;   /* @kind other */
+}
